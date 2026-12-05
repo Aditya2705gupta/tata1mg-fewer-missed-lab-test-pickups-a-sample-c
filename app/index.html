@@ -45,7 +45,7 @@
     .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
     #copied { font-size: 13px; color: var(--ok); min-width: 120px; }
     footer { color: var(--text-2); font-size: 13px; padding-bottom: 28px; }
-    dialog { border: 0; border-radius: 8px; padding: 22px; max-width: 440px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+    dialog { border: 0; border-radius: 8px; padding: 22px; width: min(440px, calc(100vw - 32px)); max-width: none; box-sizing: border-box; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
     dialog dt { font-weight: 600; margin-top: 10px; } dialog dd { margin: 2px 0 0; color: var(--text-2); }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 17px; } }
@@ -126,7 +126,7 @@
           if (!cell.length) { h += "<td class='c'>–</td>"; return; }
           const avg = cell.reduce((s, r) => s + r[9], 0) / cell.length;
           const lvl = Math.min(5, Math.floor(avg / 0.06));
-          h += `<td class='c h${lvl}' title='${cell.length} slots, average risk ${Math.round(avg * 100)}%'>${Math.round(avg * 100)}%<small>${cell.length} slots</small></td>`;
+          h += `<td class='c h${lvl}' title='${cell.length} slot${cell.length === 1 ? "" : "s"}, average risk ${Math.round(avg * 100)}%'>${Math.round(avg * 100)}%<small>${cell.length} slot${cell.length === 1 ? "" : "s"}</small></td>`;
         });
         h += "</tr>";
       }
@@ -141,7 +141,7 @@
 
     $("copy").onclick = async () => {
       const text = ["slot,zone,booking,phlebotomist,risk,why", ...flagged.map((r) => `${BANDS[r[4]]},${r[3]},${r[0]},${r[5]},${Math.round(r[9] * 100)}%,"${r[11]}"`)].join("\n");
-      try { await navigator.clipboard.writeText(text); $("copied").textContent = `Copied ${flagged.length} slots`; }
+      try { await navigator.clipboard.writeText(text); $("copied").textContent = `Copied ${flagged.length} slot${flagged.length === 1 ? "" : "s"}`; }
       catch { $("copied").textContent = "Copy blocked by the browser. Select the table instead."; }
     };
     ["city", "day", "pct"].forEach((id) => $(id).addEventListener("input", () => { $("copied").textContent = ""; render(); }));

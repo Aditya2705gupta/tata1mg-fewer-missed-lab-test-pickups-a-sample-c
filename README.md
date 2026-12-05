@@ -191,9 +191,6 @@ tree's fail probability and the metric is "share of failures in the top 20%", no
   evening run and would need to be scored as they come in.
 - Cost figures rest on assumptions (phlebotomist cost, rebooking rate, fix rate), not company data.
 - AUC of 0.63 is modest: the list is for prioritising calls, not for telling a patient their slot will fail.
-- The prototype was not opened in a real browser during this unattended build (running Chrome or Node
-  needed an approval nobody was there to give). Click through it at desktop and phone widths before
-  sharing.
 
 ## Reproduce
 
