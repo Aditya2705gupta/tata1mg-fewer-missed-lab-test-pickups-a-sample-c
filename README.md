@@ -3,7 +3,7 @@
 An independent project on **Tata1mg**, built with public information by Aditya Gupta, B.Tech, NSUT.
 It is not affiliated with or endorsed by Tata1mg.
 
-**Live prototype:** {{LIVE_URL}}  ·  **Report:** [report/report.pdf](report/report.pdf)
+**Live prototype:** https://tata1mg-fewer-missed-lab-test-picku.vercel.app  ·  **Report:** [report/report.pdf](report/report.pdf)
 
 > Synthetic data, generated to match public facts. Findings are illustrative, not the company's real numbers.
 
