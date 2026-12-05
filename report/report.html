@@ -2,28 +2,140 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Fewer missed lab-test pickups: a sample-collection slot-risk dashboard for Tata 1mg Labs</title>
+  <title>Fewer missed lab-test pickups: flag tomorrow's riskiest home-collection slots</title>
   <style>
     @page { margin: 18mm; }
-    body { font: 11pt/1.5 Georgia, serif; color: #222; max-width: 680px; margin: 0 auto; }
-    h1 { font-size: 22pt; margin: 0 0 4px; }
-    h2 { font: 600 13pt Helvetica, Arial, sans-serif; margin: 24px 0 6px; }
+    body { font: 11pt/1.55 Georgia, serif; color: #222; max-width: 680px; margin: 0 auto; }
+    h1 { font-size: 21pt; margin: 0 0 4px; line-height: 1.2; }
+    h2 { font: 600 13pt Helvetica, Arial, sans-serif; margin: 26px 0 6px; }
+    h2.page { break-before: page; }
     .sub, .note { font: 9pt Helvetica, Arial, sans-serif; color: #666; }
-    table { border-collapse: collapse; width: 100%; font: 9.5pt Helvetica, Arial, sans-serif; }
+    table { border-collapse: collapse; width: 100%; font: 9.5pt Helvetica, Arial, sans-serif; margin: 8px 0; }
     th, td { border-bottom: 1px solid #ddd; padding: 5px 8px; text-align: left; }
-    img { max-width: 100%; }
+    td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+    img { max-width: 100%; margin: 8px 0; }
+    blockquote { margin: 10px 0; padding-left: 12px; border-left: 3px solid #ccc; color: #444; }
+    .head { font: 600 15pt Helvetica, Arial, sans-serif; margin: 14px 0; }
   </style>
 </head>
 <body>
-  <h1>Fewer missed lab-test pickups: a sample-collection slot-risk dashboard for Tata 1mg Labs</h1>
-  <p class="sub">An independent project on Tata1mg by Aditya Gupta, NSUT. Synthetic data.</p>
-  <h2>Problem</h2><p>REPLACE: problem and public evidence.</p>
-  <h2>The customer</h2><p>REPLACE: who feels it, where in their journey, real quotes.</p>
-  <h2>Product thinking</h2><p>REPLACE: why this first, success and guardrail metrics, smallest version, trade-off.</p>
-  <h2>Approach</h2><p>REPLACE: data, SQL, model, prototype.</p>
-  <h2>Findings</h2><p>REPLACE: numbers from the code, with a table or chart.</p>
-  <h2>Recommendation</h2><p>REPLACE: what to change, who owns it, expected impact, how to test it.</p>
-  <h2>How I used AI</h2><p>REPLACE: what Claude generated, what was checked by hand, one correction.</p>
-  <p class="note">Not affiliated with or endorsed by Tata1mg.</p>
+  <h1>Fewer missed lab-test pickups: flag tomorrow's riskiest home-collection slots</h1>
+  <p class="sub">An independent project on Tata 1mg by Aditya Gupta, B.Tech, NSUT. Synthetic data, shaped to public facts. Not the company's real numbers.</p>
+
+  <p class="head">14.7% of home-collection slots were missed or more than 30 minutes late. Flagging the riskiest 20% the evening before catches 35% of them, against 28% for a plain heatmap.</p>
+
+  <h2>Problem</h2>
+  <p>Diagnostics is Tata 1mg's fastest-growing line: more than 40% growth to cross ₹600 crore ARR, with 19
+  NABL-accredited labs serving 70 cities (PTI via Rediff Money, 27 May 2026). Home collection is the default
+  journey: pick a test, choose a slot, a phlebotomist collects the sample at home, the report arrives in the
+  app (CashKaro store page). App Store reviews describe where it breaks: phlebotomists not showing up for a
+  booked slot, and reports put "on hold" over payment-status confusion despite in-app payment.</p>
+  <p>Today a failed slot is found out when the patient complains. The question here: <b>which of tomorrow's
+  slots are most likely to be missed or run late, so ops can act before a fasting patient is left waiting?</b></p>
+
+  <h2>The customer</h2>
+  <p>A patient books a fasting blood test for 06:00–08:00 and pays in the app. They stop eating the night before,
+  wake early and wait. When 08:00 passes with nobody at the door, chat is the only channel. They either fast
+  again tomorrow or drop the test.</p>
+  <blockquote>"No one came to collect samples!" (App Store review of a paid, pre-booked home collection)</blockquote>
+  <blockquote>"Nowhere to call. Only chats 2 resolve complaints which don't understand." (Google Play review, 29 Nov 2026)</blockquote>
+  <p>In this data, 61.4% of failed slots were fasting tests. The miss costs the patient a skipped meal and a
+  lost morning, not only a reschedule.</p>
+
+  <h2>Product thinking</h2>
+  <p><b>Why this first:</b> diagnostics is the growth engine, and one failed slot wastes a patient's morning and a
+  phlebotomist's route together. The inputs are already known at booking time.</p>
+  <p><b>Success metric:</b> failed-slot rate (missed or &gt;30 min late) by city and slot band.
+  <b>Guardrail:</b> phlebotomist utilisation (slots per phlebotomist-hour), because buffer capacity protects
+  patients but lowers utilisation.</p>
+  <p><b>Smallest version:</b> one city, one evening list of the riskiest 20% of tomorrow's slots, each with a reason.
+  <b>Trade-off:</b> a fixed share instead of a risk threshold, so the list is a size the city lead can work through;
+  a quiet day still gets a full list. <b>Next test:</b> two weeks of shadow mode in one city before acting on it.</p>
+
+  <h2 class="page">Approach</h2>
+  <table>
+    <tr><th>Step</th><th>What</th></tr>
+    <tr><td>Data</td><td>12,828 synthetic bookings, 6 cities, 8 weeks (7 Sep – 1 Nov 2026), 72 phlebotomists. Each booking: slot band, zone, distance, phlebotomist and tenure, stops on that route in the same band, lead time, fasting, payment status, outcome, report time.</td></tr>
+    <tr><td>SQL</td><td>8 named Postgres queries on Neon: city fail rate, city × band heatmap, zone RANK, route load, weekly LAG, collection funnel, payment vs report holds, phlebotomist league with running totals.</td></tr>
+    <tr><td>Model</td><td>Decision tree (depth 4) trained on weeks 1–6 (9,551 slots), tested on weeks 7–8 (3,277 slots). Baseline: historical city × band fail rate from the training weeks.</td></tr>
+    <tr><td>Business</td><td>Cost per failed slot and value per 100 slots under stated assumptions.</td></tr>
+    <tr><td>Prototype</td><td>One screen: city, day and flag-share controls; zone × band risk heatmap; flagged list with reasons and actual outcomes; copy call list.</td></tr>
+  </table>
+
+  <h2>Findings</h2>
+  <img src="heatmap.png" alt="Heatmap of failed-slot rate by city and slot band; 06-08 is darkest, Delhi and Bengaluru 06-08 at 22%">
+  <table>
+    <tr><th>City</th><th class="n">Slots</th><th class="n">Missed</th><th class="n">Late</th><th class="n">Failed</th></tr>
+    <tr><td>Delhi</td><td class="n">2,702</td><td class="n">8.3%</td><td class="n">10.4%</td><td class="n">18.7%</td></tr>
+    <tr><td>Bengaluru</td><td class="n">2,582</td><td class="n">6.6%</td><td class="n">9.6%</td><td class="n">16.2%</td></tr>
+    <tr><td>Mumbai</td><td class="n">2,430</td><td class="n">5.6%</td><td class="n">9.3%</td><td class="n">14.9%</td></tr>
+    <tr><td>Hyderabad</td><td class="n">1,881</td><td class="n">4.1%</td><td class="n">8.0%</td><td class="n">12.2%</td></tr>
+    <tr><td>Gurugram</td><td class="n">1,749</td><td class="n">4.7%</td><td class="n">6.9%</td><td class="n">11.6%</td></tr>
+    <tr><td>Pune</td><td class="n">1,484</td><td class="n">4.4%</td><td class="n">6.6%</td><td class="n">11.0%</td></tr>
+  </table>
+  <ol>
+    <li><b>14.7% of slots fail</b> (5.9% missed, 8.8% late). The weekly rate stayed between 13.6% and 15.4%: a steady leak.</li>
+    <li><b>The morning rush:</b> 06–08 and 08–10 hold 56.5% of slots and fail at 17.5%, against 11.0% later in the day.</li>
+    <li><b>Route load:</b> 3+ stops in one band are 16.3% of slots but fail at 24.3%, against 12.8% for 1–2 stops.</li>
+    <li><b>Tenure:</b> phlebotomists with ≤2 months' tenure serve 33.3% of slots and carry 47.8% of failures.</li>
+  </ol>
+
+  <h2 class="page">Model: can we know the evening before?</h2>
+  <img src="capture.png" alt="Capture curve: decision tree above heatmap baseline above random">
+  <table>
+    <tr><th>Held-out weeks 7–8 (3,277 slots, 15.0% fail)</th><th class="n">Decision tree</th><th class="n">Heatmap baseline</th><th class="n">Random</th></tr>
+    <tr><td>Failures caught in the top 20% of slots</td><td class="n">35.3%</td><td class="n">27.8%</td><td class="n">20%</td></tr>
+    <tr><td>AUC</td><td class="n">0.627</td><td class="n">0.586</td><td class="n">0.5</td></tr>
+  </table>
+  <p>In plain terms: a city lead who calls or re-routes one slot in five, picked by the tree, reaches about a third
+  of the slots that would have failed. One flagged slot in four (26.4%) really fails. The tree leans on stops in
+  band (35% of importance) and phlebotomist tenure (34%), then lead time and distance. It is a ranking tool, not
+  a promise to the patient.</p>
+
+  <h2>Impact</h2>
+  <table>
+    <tr><th>Per 100 slots (held-out weeks)</th><th class="n">Value</th></tr>
+    <tr><td>Failed slots</td><td class="n">15.0</td></tr>
+    <tr><td>Ops cost per failure (40 min of phlebotomist time at ₹180/h + ₹60 rebooking contact)</td><td class="n">₹180</td></tr>
+    <tr><td>Revenue lost per failure (30% don't rebook × ₹1,211 average test)</td><td class="n">₹363</td></tr>
+    <tr><td>Cost of failures</td><td class="n">₹8,122</td></tr>
+    <tr><td>Failures saved if ops fixes half of the flagged ones</td><td class="n">2.6</td></tr>
+    <tr><td>Revenue protected</td><td class="n">₹959</td></tr>
+    <tr><td>Ops cost saved</td><td class="n">₹475</td></tr>
+  </table>
+  <p class="note">All cost inputs are assumptions in analysis.py, not company figures. Change them there and rerun.</p>
+
+  <h2 class="page">Recommendation</h2>
+  <ol>
+    <li><b>Cap stops per 2-hour band at 2 in the 06–10 window.</b> Owner: Tata 1mg Labs city operations. 3+ stops
+    fail at nearly twice the rate. Test: A/B by zone in one city for 4 weeks; success is a lower failed-slot rate
+    with utilisation within 5% of control.</li>
+    <li><b>Run the evening flag list.</b> Owner: eDiagnostics Growth analyst builds it; the city lead acts on it by
+    re-routing or calling the patient before they start fasting. Test: two weeks of shadow mode, then A/B by day.
+    Expected: about a third of failures reached by working one slot in five.</li>
+    <li><b>Lighter early routes for new phlebotomists</b> (at most 2 stops per early band in their first month).
+    Owner: city operations. Test: compare with the previous joiner cohort.</li>
+    <li><b>Auto-reconcile pending-sync payments before releasing reports.</b> 6.1% of prepaid bookings sit in this
+    status; their reports take 64.3 hours on average against 22.0. Owner: payments and diagnostics product.</li>
+  </ol>
+
+  <h2>Limitations</h2>
+  <ul>
+    <li>Synthetic data: the drivers were built into the generator, so the model finding them is partly by design.</li>
+    <li>Stops in band is taken from the final route; same-day bookings arriving after the evening run need scoring as they come.</li>
+    <li>Cost figures rest on stated assumptions.</li>
+    <li>AUC 0.63 is modest; use the list to prioritise, not to predict for one patient.</li>
+  </ul>
+
+  <h2>How I used AI</h2>
+  <p>Claude (Claude Code) drafted the data generator, SQL, model script, prototype and write-up from my plan. I
+  checked every number against the code output (model/metrics.json and the SQL results), checked the cost formula
+  against a hand calculation (now a test), and made sure the train/test split is by date. One correction: the
+  printed tree predicts "no fail" in almost every leaf because only 15% of slots fail, so judging it on yes/no
+  accuracy would be misleading; the list ranks by fail probability and the metric is failures caught in the top 20%.</p>
+
+  <p class="note">Sources (from public research): PTI via Rediff Money, money.rediff.com/news/market/tata-1mg-achieves-ebitda-positivity/47791720260527;
+  CashKaro, cashkaro.com/stores/1mg-coupons; App Store reviews, apps.apple.com/in/app/554578419; AppBrain mirror of Google Play reviews.
+  Not affiliated with or endorsed by Tata 1mg.</p>
 </body>
 </html>

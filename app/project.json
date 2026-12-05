@@ -1,0 +1,13 @@
+{
+  "title": "Fewer missed lab-test pickups: flag tomorrow's riskiest home-collection slots",
+  "summary": "Patients who book a home blood draw sometimes wait and nobody comes. On 12,828 synthetic bookings across 6 cities, 14.7% of slots were missed or more than 30 minutes late. A decision tree flags the riskiest 20% of slots and catches 35% of failures, against 28% for a plain city-by-slot heatmap.",
+  "pitch": "I built a slot-risk view for home sample collection: on synthetic data, flagging the riskiest 20% of slots catches 35% of missed or late pickups, worth about ₹959 in revenue protected per 100 slots.",
+  "headlineMetric": "14.7% of slots missed or late; top-risk quintile catches 35% of them (heatmap baseline 28%)",
+  "skills": ["SQL", "Python", "Tableau", "ML", "business analysis"],
+  "intro": {
+    "problem": "Home-collection patients, often fasting, wait for a phlebotomist who arrives late or not at all.",
+    "evidence": "App Store reviews describe phlebotomists not showing up for booked slots, while diagnostics grew over 40% to ₹600 crore+ ARR.",
+    "solution": "Scores each next-day slot for miss risk and shows a zone by slot-band heatmap with the flagged bookings to call.",
+    "tryFirst": "Pick Delhi, move the flag slider from 20% to 40%, and watch how many real failures the list catches."
+  }
+}

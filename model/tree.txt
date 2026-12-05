@@ -1,0 +1,43 @@
+|--- tenure_months <= 3.00
+|   |--- stops_in_band <= 2.50
+|   |   |--- lead_time_hours <= 11.95
+|   |   |   |--- distance_km <= 9.25
+|   |   |   |   |--- class: 0
+|   |   |   |--- distance_km >  9.25
+|   |   |   |   |--- class: 0
+|   |   |--- lead_time_hours >  11.95
+|   |   |   |--- distance_km <= 16.15
+|   |   |   |   |--- class: 0
+|   |   |   |--- distance_km >  16.15
+|   |   |   |   |--- class: 0
+|   |--- stops_in_band >  2.50
+|   |   |--- stops_in_band <= 3.50
+|   |   |   |--- band_idx <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- band_idx >  0.50
+|   |   |   |   |--- class: 0
+|   |   |--- stops_in_band >  3.50
+|   |   |   |--- distance_km <= 8.10
+|   |   |   |   |--- class: 0
+|   |   |   |--- distance_km >  8.10
+|   |   |   |   |--- class: 1
+|--- tenure_months >  3.00
+|   |--- stops_in_band <= 3.50
+|   |   |--- lead_time_hours <= 11.75
+|   |   |   |--- band_idx <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- band_idx >  0.50
+|   |   |   |   |--- class: 0
+|   |   |--- lead_time_hours >  11.75
+|   |   |   |--- stops_in_band <= 2.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- stops_in_band >  2.50
+|   |   |   |   |--- class: 0
+|   |--- stops_in_band >  3.50
+|   |   |--- distance_km <= 6.55
+|   |   |   |--- class: 0
+|   |   |--- distance_km >  6.55
+|   |   |   |--- lead_time_hours <= 44.10
+|   |   |   |   |--- class: 0
+|   |   |   |--- lead_time_hours >  44.10
+|   |   |   |   |--- class: 0

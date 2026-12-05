@@ -1,0 +1,1482 @@
+{
+  "slots": 12828,
+  "fail_rate": 0.1466,
+  "missed_rate": 0.0589,
+  "late_rate": 0.0877,
+  "train_slots": 9551,
+  "test_slots": 3277,
+  "test_fail_rate": 0.1495,
+  "capture_top20_tree": 0.3531,
+  "capture_top20_baseline": 0.2776,
+  "precision_top20_tree": 0.2641,
+  "auc_tree": 0.627,
+  "auc_baseline": 0.586,
+  "feature_importance": {
+    "stops_in_band": 0.348,
+    "tenure_months": 0.343,
+    "lead_time_hours": 0.137,
+    "distance_km": 0.13,
+    "band_idx": 0.042,
+    "is_sunday": 0.0,
+    "fasting_test": 0.0
+  },
+  "avg_test_value_inr": 1211,
+  "pending_sync_share_prepaid": 0.0613,
+  "assumptions": {
+    "phleb_cost_per_hour_inr": 180,
+    "minutes_lost_per_fail": 40,
+    "rebooking_contact_inr": 60,
+    "share_not_rebooking": 0.3,
+    "share_fixed_when_flagged": 0.5
+  },
+  "cost": {
+    "fails_per_100": 15.0,
+    "ops_cost_per_fail_inr": 180,
+    "revenue_lost_per_fail_inr": 363,
+    "cost_per_100_slots_inr": 8122,
+    "fails_saved_per_100": 2.6,
+    "revenue_protected_per_100_inr": 959,
+    "ops_cost_saved_per_100_inr": 475
+  },
+  "sql": {
+    "fail_rate_by_city": [
+      {
+        "city": "Delhi",
+        "slots": 2702,
+        "missed_pct": 8.3,
+        "late_pct": 10.4,
+        "fail_pct": 18.7
+      },
+      {
+        "city": "Bengaluru",
+        "slots": 2582,
+        "missed_pct": 6.6,
+        "late_pct": 9.6,
+        "fail_pct": 16.2
+      },
+      {
+        "city": "Mumbai",
+        "slots": 2430,
+        "missed_pct": 5.6,
+        "late_pct": 9.3,
+        "fail_pct": 14.9
+      },
+      {
+        "city": "Hyderabad",
+        "slots": 1881,
+        "missed_pct": 4.1,
+        "late_pct": 8.0,
+        "fail_pct": 12.2
+      },
+      {
+        "city": "Gurugram",
+        "slots": 1749,
+        "missed_pct": 4.7,
+        "late_pct": 6.9,
+        "fail_pct": 11.6
+      },
+      {
+        "city": "Pune",
+        "slots": 1484,
+        "missed_pct": 4.4,
+        "late_pct": 6.6,
+        "fail_pct": 11.0
+      }
+    ],
+    "slot_heatmap": [
+      {
+        "city": "Bengaluru",
+        "slot_band": "06-08",
+        "slots": 762,
+        "fail_pct": 22.0
+      },
+      {
+        "city": "Bengaluru",
+        "slot_band": "08-10",
+        "slots": 672,
+        "fail_pct": 17.7
+      },
+      {
+        "city": "Bengaluru",
+        "slot_band": "10-12",
+        "slots": 379,
+        "fail_pct": 11.3
+      },
+      {
+        "city": "Bengaluru",
+        "slot_band": "12-14",
+        "slots": 293,
+        "fail_pct": 13.7
+      },
+      {
+        "city": "Bengaluru",
+        "slot_band": "14-16",
+        "slots": 229,
+        "fail_pct": 10.9
+      },
+      {
+        "city": "Bengaluru",
+        "slot_band": "16-18",
+        "slots": 247,
+        "fail_pct": 9.7
+      },
+      {
+        "city": "Delhi",
+        "slot_band": "06-08",
+        "slots": 869,
+        "fail_pct": 22.0
+      },
+      {
+        "city": "Delhi",
+        "slot_band": "08-10",
+        "slots": 725,
+        "fail_pct": 20.3
+      },
+      {
+        "city": "Delhi",
+        "slot_band": "10-12",
+        "slots": 402,
+        "fail_pct": 16.7
+      },
+      {
+        "city": "Delhi",
+        "slot_band": "12-14",
+        "slots": 249,
+        "fail_pct": 16.1
+      },
+      {
+        "city": "Delhi",
+        "slot_band": "14-16",
+        "slots": 230,
+        "fail_pct": 13.5
+      },
+      {
+        "city": "Delhi",
+        "slot_band": "16-18",
+        "slots": 227,
+        "fail_pct": 12.3
+      },
+      {
+        "city": "Gurugram",
+        "slot_band": "06-08",
+        "slots": 510,
+        "fail_pct": 14.7
+      },
+      {
+        "city": "Gurugram",
+        "slot_band": "08-10",
+        "slots": 460,
+        "fail_pct": 13.3
+      },
+      {
+        "city": "Gurugram",
+        "slot_band": "10-12",
+        "slots": 257,
+        "fail_pct": 10.9
+      },
+      {
+        "city": "Gurugram",
+        "slot_band": "12-14",
+        "slots": 182,
+        "fail_pct": 6.6
+      },
+      {
+        "city": "Gurugram",
+        "slot_band": "14-16",
+        "slots": 167,
+        "fail_pct": 5.4
+      },
+      {
+        "city": "Gurugram",
+        "slot_band": "16-18",
+        "slots": 173,
+        "fail_pct": 10.4
+      },
+      {
+        "city": "Hyderabad",
+        "slot_band": "06-08",
+        "slots": 531,
+        "fail_pct": 15.4
+      },
+      {
+        "city": "Hyderabad",
+        "slot_band": "08-10",
+        "slots": 498,
+        "fail_pct": 13.7
+      },
+      {
+        "city": "Hyderabad",
+        "slot_band": "10-12",
+        "slots": 293,
+        "fail_pct": 9.2
+      },
+      {
+        "city": "Hyderabad",
+        "slot_band": "12-14",
+        "slots": 203,
+        "fail_pct": 12.3
+      },
+      {
+        "city": "Hyderabad",
+        "slot_band": "14-16",
+        "slots": 183,
+        "fail_pct": 7.7
+      },
+      {
+        "city": "Hyderabad",
+        "slot_band": "16-18",
+        "slots": 173,
+        "fail_pct": 7.5
+      },
+      {
+        "city": "Mumbai",
+        "slot_band": "06-08",
+        "slots": 754,
+        "fail_pct": 20.3
+      },
+      {
+        "city": "Mumbai",
+        "slot_band": "08-10",
+        "slots": 634,
+        "fail_pct": 13.7
+      },
+      {
+        "city": "Mumbai",
+        "slot_band": "10-12",
+        "slots": 353,
+        "fail_pct": 16.1
+      },
+      {
+        "city": "Mumbai",
+        "slot_band": "12-14",
+        "slots": 249,
+        "fail_pct": 9.6
+      },
+      {
+        "city": "Mumbai",
+        "slot_band": "14-16",
+        "slots": 241,
+        "fail_pct": 10.0
+      },
+      {
+        "city": "Mumbai",
+        "slot_band": "16-18",
+        "slots": 199,
+        "fail_pct": 9.0
+      },
+      {
+        "city": "Pune",
+        "slot_band": "06-08",
+        "slots": 486,
+        "fail_pct": 15.8
+      },
+      {
+        "city": "Pune",
+        "slot_band": "08-10",
+        "slots": 347,
+        "fail_pct": 10.7
+      },
+      {
+        "city": "Pune",
+        "slot_band": "10-12",
+        "slots": 235,
+        "fail_pct": 8.9
+      },
+      {
+        "city": "Pune",
+        "slot_band": "12-14",
+        "slots": 152,
+        "fail_pct": 4.6
+      },
+      {
+        "city": "Pune",
+        "slot_band": "14-16",
+        "slots": 132,
+        "fail_pct": 8.3
+      },
+      {
+        "city": "Pune",
+        "slot_band": "16-18",
+        "slots": 132,
+        "fail_pct": 7.6
+      }
+    ],
+    "zone_rank": [
+      {
+        "city": "Bengaluru",
+        "zone": "Outer",
+        "slots": 365,
+        "avg_km": 17.0,
+        "fail_pct": 23.8,
+        "rank_in_city": 1
+      },
+      {
+        "city": "Bengaluru",
+        "zone": "West",
+        "slots": 480,
+        "avg_km": 10.1,
+        "fail_pct": 17.7,
+        "rank_in_city": 2
+      },
+      {
+        "city": "Bengaluru",
+        "zone": "South",
+        "slots": 461,
+        "avg_km": 7.9,
+        "fail_pct": 15.6,
+        "rank_in_city": 3
+      },
+      {
+        "city": "Bengaluru",
+        "zone": "North",
+        "slots": 444,
+        "avg_km": 7.2,
+        "fail_pct": 15.5,
+        "rank_in_city": 4
+      },
+      {
+        "city": "Bengaluru",
+        "zone": "East",
+        "slots": 459,
+        "avg_km": 9.0,
+        "fail_pct": 14.2,
+        "rank_in_city": 5
+      },
+      {
+        "city": "Bengaluru",
+        "zone": "Central",
+        "slots": 373,
+        "avg_km": 4.1,
+        "fail_pct": 11.0,
+        "rank_in_city": 6
+      },
+      {
+        "city": "Delhi",
+        "zone": "Outer",
+        "slots": 357,
+        "avg_km": 16.8,
+        "fail_pct": 24.1,
+        "rank_in_city": 1
+      },
+      {
+        "city": "Delhi",
+        "zone": "West",
+        "slots": 487,
+        "avg_km": 9.9,
+        "fail_pct": 20.5,
+        "rank_in_city": 2
+      },
+      {
+        "city": "Delhi",
+        "zone": "South",
+        "slots": 545,
+        "avg_km": 8.0,
+        "fail_pct": 19.6,
+        "rank_in_city": 3
+      },
+      {
+        "city": "Delhi",
+        "zone": "East",
+        "slots": 481,
+        "avg_km": 9.1,
+        "fail_pct": 18.5,
+        "rank_in_city": 4
+      },
+      {
+        "city": "Delhi",
+        "zone": "Central",
+        "slots": 367,
+        "avg_km": 4.3,
+        "fail_pct": 17.2,
+        "rank_in_city": 5
+      },
+      {
+        "city": "Delhi",
+        "zone": "North",
+        "slots": 465,
+        "avg_km": 6.8,
+        "fail_pct": 12.7,
+        "rank_in_city": 6
+      },
+      {
+        "city": "Gurugram",
+        "zone": "Outer",
+        "slots": 250,
+        "avg_km": 16.8,
+        "fail_pct": 14.4,
+        "rank_in_city": 1
+      },
+      {
+        "city": "Gurugram",
+        "zone": "East",
+        "slots": 316,
+        "avg_km": 9.1,
+        "fail_pct": 14.2,
+        "rank_in_city": 2
+      },
+      {
+        "city": "Gurugram",
+        "zone": "Central",
+        "slots": 252,
+        "avg_km": 4.3,
+        "fail_pct": 13.5,
+        "rank_in_city": 3
+      },
+      {
+        "city": "Gurugram",
+        "zone": "South",
+        "slots": 320,
+        "avg_km": 8.1,
+        "fail_pct": 10.6,
+        "rank_in_city": 4
+      },
+      {
+        "city": "Gurugram",
+        "zone": "West",
+        "slots": 296,
+        "avg_km": 10.2,
+        "fail_pct": 9.1,
+        "rank_in_city": 5
+      },
+      {
+        "city": "Gurugram",
+        "zone": "North",
+        "slots": 315,
+        "avg_km": 7.0,
+        "fail_pct": 8.6,
+        "rank_in_city": 6
+      },
+      {
+        "city": "Hyderabad",
+        "zone": "West",
+        "slots": 342,
+        "avg_km": 10.2,
+        "fail_pct": 18.7,
+        "rank_in_city": 1
+      },
+      {
+        "city": "Hyderabad",
+        "zone": "Outer",
+        "slots": 262,
+        "avg_km": 17.0,
+        "fail_pct": 13.7,
+        "rank_in_city": 2
+      },
+      {
+        "city": "Hyderabad",
+        "zone": "East",
+        "slots": 337,
+        "avg_km": 9.4,
+        "fail_pct": 12.5,
+        "rank_in_city": 3
+      },
+      {
+        "city": "Hyderabad",
+        "zone": "Central",
+        "slots": 234,
+        "avg_km": 4.1,
+        "fail_pct": 10.7,
+        "rank_in_city": 4
+      },
+      {
+        "city": "Hyderabad",
+        "zone": "North",
+        "slots": 355,
+        "avg_km": 6.8,
+        "fail_pct": 9.0,
+        "rank_in_city": 5
+      },
+      {
+        "city": "Hyderabad",
+        "zone": "South",
+        "slots": 351,
+        "avg_km": 7.9,
+        "fail_pct": 8.5,
+        "rank_in_city": 6
+      },
+      {
+        "city": "Mumbai",
+        "zone": "Outer",
+        "slots": 321,
+        "avg_km": 17.0,
+        "fail_pct": 22.1,
+        "rank_in_city": 1
+      },
+      {
+        "city": "Mumbai",
+        "zone": "East",
+        "slots": 410,
+        "avg_km": 9.1,
+        "fail_pct": 17.1,
+        "rank_in_city": 2
+      },
+      {
+        "city": "Mumbai",
+        "zone": "Central",
+        "slots": 347,
+        "avg_km": 4.0,
+        "fail_pct": 16.7,
+        "rank_in_city": 3
+      },
+      {
+        "city": "Mumbai",
+        "zone": "North",
+        "slots": 447,
+        "avg_km": 7.0,
+        "fail_pct": 14.5,
+        "rank_in_city": 4
+      },
+      {
+        "city": "Mumbai",
+        "zone": "West",
+        "slots": 441,
+        "avg_km": 10.2,
+        "fail_pct": 11.6,
+        "rank_in_city": 5
+      },
+      {
+        "city": "Mumbai",
+        "zone": "South",
+        "slots": 464,
+        "avg_km": 7.9,
+        "fail_pct": 10.3,
+        "rank_in_city": 6
+      },
+      {
+        "city": "Pune",
+        "zone": "Outer",
+        "slots": 214,
+        "avg_km": 16.9,
+        "fail_pct": 23.4,
+        "rank_in_city": 1
+      },
+      {
+        "city": "Pune",
+        "zone": "East",
+        "slots": 246,
+        "avg_km": 8.9,
+        "fail_pct": 12.6,
+        "rank_in_city": 2
+      },
+      {
+        "city": "Pune",
+        "zone": "North",
+        "slots": 284,
+        "avg_km": 6.8,
+        "fail_pct": 9.5,
+        "rank_in_city": 3
+      },
+      {
+        "city": "Pune",
+        "zone": "Central",
+        "slots": 192,
+        "avg_km": 4.0,
+        "fail_pct": 9.4,
+        "rank_in_city": 4
+      },
+      {
+        "city": "Pune",
+        "zone": "South",
+        "slots": 276,
+        "avg_km": 8.1,
+        "fail_pct": 6.9,
+        "rank_in_city": 5
+      },
+      {
+        "city": "Pune",
+        "zone": "West",
+        "slots": 272,
+        "avg_km": 10.1,
+        "fail_pct": 6.6,
+        "rank_in_city": 6
+      }
+    ],
+    "route_load": [
+      {
+        "stops_in_band_capped": 1,
+        "slots": 6678,
+        "missed_pct": 5.1,
+        "fail_pct": 12.5
+      },
+      {
+        "stops_in_band_capped": 2,
+        "slots": 4064,
+        "missed_pct": 4.8,
+        "fail_pct": 13.3
+      },
+      {
+        "stops_in_band_capped": 3,
+        "slots": 1419,
+        "missed_pct": 8.2,
+        "fail_pct": 20.0
+      },
+      {
+        "stops_in_band_capped": 4,
+        "slots": 492,
+        "missed_pct": 14.4,
+        "fail_pct": 31.5
+      },
+      {
+        "stops_in_band_capped": 5,
+        "slots": 175,
+        "missed_pct": 17.7,
+        "fail_pct": 38.9
+      }
+    ],
+    "weekly_trend": [
+      {
+        "week_start": "2026-09-07",
+        "slots": 1584,
+        "fail_pct": 14.6,
+        "change_pts": NaN
+      },
+      {
+        "week_start": "2026-09-14",
+        "slots": 1613,
+        "fail_pct": 14.6,
+        "change_pts": 0.0
+      },
+      {
+        "week_start": "2026-09-21",
+        "slots": 1595,
+        "fail_pct": 15.4,
+        "change_pts": 0.8
+      },
+      {
+        "week_start": "2026-09-28",
+        "slots": 1583,
+        "fail_pct": 15.1,
+        "change_pts": -0.3
+      },
+      {
+        "week_start": "2026-10-05",
+        "slots": 1569,
+        "fail_pct": 14.0,
+        "change_pts": -1.1
+      },
+      {
+        "week_start": "2026-10-12",
+        "slots": 1607,
+        "fail_pct": 13.6,
+        "change_pts": -0.4
+      },
+      {
+        "week_start": "2026-10-19",
+        "slots": 1647,
+        "fail_pct": 15.1,
+        "change_pts": 1.5
+      },
+      {
+        "week_start": "2026-10-26",
+        "slots": 1630,
+        "fail_pct": 14.8,
+        "change_pts": -0.3
+      }
+    ],
+    "collection_funnel": [
+      {
+        "city": "Delhi",
+        "booked": 2702,
+        "collected": 2479,
+        "on_time": 2198,
+        "on_time_and_report_24h": 1349,
+        "end_to_end_pct": 49.9
+      },
+      {
+        "city": "Bengaluru",
+        "booked": 2582,
+        "collected": 2411,
+        "on_time": 2163,
+        "on_time_and_report_24h": 1300,
+        "end_to_end_pct": 50.3
+      },
+      {
+        "city": "Mumbai",
+        "booked": 2430,
+        "collected": 2294,
+        "on_time": 2067,
+        "on_time_and_report_24h": 1232,
+        "end_to_end_pct": 50.7
+      },
+      {
+        "city": "Hyderabad",
+        "booked": 1881,
+        "collected": 1803,
+        "on_time": 1652,
+        "on_time_and_report_24h": 996,
+        "end_to_end_pct": 53.0
+      },
+      {
+        "city": "Pune",
+        "booked": 1484,
+        "collected": 1419,
+        "on_time": 1321,
+        "on_time_and_report_24h": 794,
+        "end_to_end_pct": 53.5
+      },
+      {
+        "city": "Gurugram",
+        "booked": 1749,
+        "collected": 1666,
+        "on_time": 1546,
+        "on_time_and_report_24h": 958,
+        "end_to_end_pct": 54.8
+      }
+    ],
+    "report_holds": [
+      {
+        "payment_mode": "prepaid",
+        "payment_status": "pending_sync",
+        "collected": 510,
+        "avg_report_hours": 64.3,
+        "over_48h_pct": 91.6
+      },
+      {
+        "payment_mode": "pay_on_collection",
+        "payment_status": "collect_at_home",
+        "collected": 3703,
+        "avg_report_hours": 22.0,
+        "over_48h_pct": 0.0
+      },
+      {
+        "payment_mode": "prepaid",
+        "payment_status": "paid",
+        "collected": 7859,
+        "avg_report_hours": 22.0,
+        "over_48h_pct": 0.0
+      }
+    ],
+    "phlebotomist_league": [
+      {
+        "city": "Bengaluru",
+        "phlebotomist_id": "PH036",
+        "tenure_months": 2,
+        "slots": 186,
+        "fails": 51,
+        "fail_pct": 27.4,
+        "rank_in_city": 1,
+        "running_fails": 51.0
+      },
+      {
+        "city": "Bengaluru",
+        "phlebotomist_id": "PH029",
+        "tenure_months": 2,
+        "slots": 214,
+        "fails": 49,
+        "fail_pct": 22.9,
+        "rank_in_city": 2,
+        "running_fails": 100.0
+      },
+      {
+        "city": "Bengaluru",
+        "phlebotomist_id": "PH028",
+        "tenure_months": 1,
+        "slots": 228,
+        "fails": 51,
+        "fail_pct": 22.4,
+        "rank_in_city": 3,
+        "running_fails": 151.0
+      },
+      {
+        "city": "Bengaluru",
+        "phlebotomist_id": "PH033",
+        "tenure_months": 2,
+        "slots": 242,
+        "fails": 53,
+        "fail_pct": 21.9,
+        "rank_in_city": 4,
+        "running_fails": 204.0
+      },
+      {
+        "city": "Bengaluru",
+        "phlebotomist_id": "PH035",
+        "tenure_months": 9,
+        "slots": 179,
+        "fails": 36,
+        "fail_pct": 20.1,
+        "rank_in_city": 5,
+        "running_fails": 240.0
+      },
+      {
+        "city": "Bengaluru",
+        "phlebotomist_id": "PH032",
+        "tenure_months": 6,
+        "slots": 212,
+        "fails": 38,
+        "fail_pct": 17.9,
+        "rank_in_city": 6,
+        "running_fails": 278.0
+      },
+      {
+        "city": "Bengaluru",
+        "phlebotomist_id": "PH026",
+        "tenure_months": 36,
+        "slots": 191,
+        "fails": 26,
+        "fail_pct": 13.6,
+        "rank_in_city": 7,
+        "running_fails": 304.0
+      },
+      {
+        "city": "Bengaluru",
+        "phlebotomist_id": "PH034",
+        "tenure_months": 4,
+        "slots": 238,
+        "fails": 32,
+        "fail_pct": 13.4,
+        "rank_in_city": 8,
+        "running_fails": 336.0
+      },
+      {
+        "city": "Bengaluru",
+        "phlebotomist_id": "PH031",
+        "tenure_months": 9,
+        "slots": 247,
+        "fails": 27,
+        "fail_pct": 10.9,
+        "rank_in_city": 9,
+        "running_fails": 363.0
+      },
+      {
+        "city": "Bengaluru",
+        "phlebotomist_id": "PH030",
+        "tenure_months": 12,
+        "slots": 247,
+        "fails": 23,
+        "fail_pct": 9.3,
+        "rank_in_city": 10,
+        "running_fails": 386.0
+      },
+      {
+        "city": "Bengaluru",
+        "phlebotomist_id": "PH027",
+        "tenure_months": 6,
+        "slots": 216,
+        "fails": 18,
+        "fail_pct": 8.3,
+        "rank_in_city": 11,
+        "running_fails": 404.0
+      },
+      {
+        "city": "Bengaluru",
+        "phlebotomist_id": "PH025",
+        "tenure_months": 18,
+        "slots": 182,
+        "fails": 15,
+        "fail_pct": 8.2,
+        "rank_in_city": 12,
+        "running_fails": 419.0
+      },
+      {
+        "city": "Delhi",
+        "phlebotomist_id": "PH012",
+        "tenure_months": 1,
+        "slots": 162,
+        "fails": 55,
+        "fail_pct": 34.0,
+        "rank_in_city": 1,
+        "running_fails": 55.0
+      },
+      {
+        "city": "Delhi",
+        "phlebotomist_id": "PH009",
+        "tenure_months": 2,
+        "slots": 238,
+        "fails": 59,
+        "fail_pct": 24.8,
+        "rank_in_city": 2,
+        "running_fails": 114.0
+      },
+      {
+        "city": "Delhi",
+        "phlebotomist_id": "PH007",
+        "tenure_months": 2,
+        "slots": 220,
+        "fails": 53,
+        "fail_pct": 24.1,
+        "rank_in_city": 3,
+        "running_fails": 167.0
+      },
+      {
+        "city": "Delhi",
+        "phlebotomist_id": "PH006",
+        "tenure_months": 2,
+        "slots": 281,
+        "fails": 62,
+        "fail_pct": 22.1,
+        "rank_in_city": 4,
+        "running_fails": 229.0
+      },
+      {
+        "city": "Delhi",
+        "phlebotomist_id": "PH001",
+        "tenure_months": 2,
+        "slots": 186,
+        "fails": 37,
+        "fail_pct": 19.9,
+        "rank_in_city": 5,
+        "running_fails": 266.0
+      },
+      {
+        "city": "Delhi",
+        "phlebotomist_id": "PH005",
+        "tenure_months": 4,
+        "slots": 264,
+        "fails": 45,
+        "fail_pct": 17.0,
+        "rank_in_city": 6,
+        "running_fails": 311.0
+      },
+      {
+        "city": "Delhi",
+        "phlebotomist_id": "PH010",
+        "tenure_months": 36,
+        "slots": 249,
+        "fails": 41,
+        "fail_pct": 16.5,
+        "rank_in_city": 7,
+        "running_fails": 352.0
+      },
+      {
+        "city": "Delhi",
+        "phlebotomist_id": "PH011",
+        "tenure_months": 12,
+        "slots": 195,
+        "fails": 31,
+        "fail_pct": 15.9,
+        "rank_in_city": 8,
+        "running_fails": 383.0
+      },
+      {
+        "city": "Delhi",
+        "phlebotomist_id": "PH002",
+        "tenure_months": 1,
+        "slots": 181,
+        "fails": 26,
+        "fail_pct": 14.4,
+        "rank_in_city": 9,
+        "running_fails": 409.0
+      },
+      {
+        "city": "Delhi",
+        "phlebotomist_id": "PH008",
+        "tenure_months": 24,
+        "slots": 261,
+        "fails": 36,
+        "fail_pct": 13.8,
+        "rank_in_city": 10,
+        "running_fails": 445.0
+      },
+      {
+        "city": "Delhi",
+        "phlebotomist_id": "PH003",
+        "tenure_months": 6,
+        "slots": 234,
+        "fails": 30,
+        "fail_pct": 12.8,
+        "rank_in_city": 11,
+        "running_fails": 475.0
+      },
+      {
+        "city": "Delhi",
+        "phlebotomist_id": "PH004",
+        "tenure_months": 4,
+        "slots": 231,
+        "fails": 29,
+        "fail_pct": 12.6,
+        "rank_in_city": 12,
+        "running_fails": 504.0
+      },
+      {
+        "city": "Gurugram",
+        "phlebotomist_id": "PH024",
+        "tenure_months": 4,
+        "slots": 139,
+        "fails": 21,
+        "fail_pct": 15.1,
+        "rank_in_city": 1,
+        "running_fails": 21.0
+      },
+      {
+        "city": "Gurugram",
+        "phlebotomist_id": "PH019",
+        "tenure_months": 1,
+        "slots": 154,
+        "fails": 23,
+        "fail_pct": 14.9,
+        "rank_in_city": 2,
+        "running_fails": 44.0
+      },
+      {
+        "city": "Gurugram",
+        "phlebotomist_id": "PH013",
+        "tenure_months": 1,
+        "slots": 119,
+        "fails": 17,
+        "fail_pct": 14.3,
+        "rank_in_city": 3,
+        "running_fails": 61.0
+      },
+      {
+        "city": "Gurugram",
+        "phlebotomist_id": "PH020",
+        "tenure_months": 24,
+        "slots": 162,
+        "fails": 22,
+        "fail_pct": 13.6,
+        "rank_in_city": 4,
+        "running_fails": 83.0
+      },
+      {
+        "city": "Gurugram",
+        "phlebotomist_id": "PH023",
+        "tenure_months": 12,
+        "slots": 111,
+        "fails": 15,
+        "fail_pct": 13.5,
+        "rank_in_city": 5,
+        "running_fails": 98.0
+      },
+      {
+        "city": "Gurugram",
+        "phlebotomist_id": "PH014",
+        "tenure_months": 2,
+        "slots": 133,
+        "fails": 17,
+        "fail_pct": 12.8,
+        "rank_in_city": 6,
+        "running_fails": 115.0
+      },
+      {
+        "city": "Gurugram",
+        "phlebotomist_id": "PH017",
+        "tenure_months": 24,
+        "slots": 156,
+        "fails": 17,
+        "fail_pct": 10.9,
+        "rank_in_city": 7,
+        "running_fails": 132.0
+      },
+      {
+        "city": "Gurugram",
+        "phlebotomist_id": "PH016",
+        "tenure_months": 4,
+        "slots": 159,
+        "fails": 17,
+        "fail_pct": 10.7,
+        "rank_in_city": 8,
+        "running_fails": 149.0
+      },
+      {
+        "city": "Gurugram",
+        "phlebotomist_id": "PH018",
+        "tenure_months": 36,
+        "slots": 164,
+        "fails": 17,
+        "fail_pct": 10.4,
+        "rank_in_city": 9,
+        "running_fails": 166.0
+      },
+      {
+        "city": "Gurugram",
+        "phlebotomist_id": "PH022",
+        "tenure_months": 24,
+        "slots": 160,
+        "fails": 16,
+        "fail_pct": 10.0,
+        "rank_in_city": 10,
+        "running_fails": 182.0
+      },
+      {
+        "city": "Gurugram",
+        "phlebotomist_id": "PH021",
+        "tenure_months": 4,
+        "slots": 136,
+        "fails": 11,
+        "fail_pct": 8.1,
+        "rank_in_city": 11,
+        "running_fails": 193.0
+      },
+      {
+        "city": "Gurugram",
+        "phlebotomist_id": "PH015",
+        "tenure_months": 4,
+        "slots": 156,
+        "fails": 10,
+        "fail_pct": 6.4,
+        "rank_in_city": 12,
+        "running_fails": 203.0
+      },
+      {
+        "city": "Hyderabad",
+        "phlebotomist_id": "PH057",
+        "tenure_months": 1,
+        "slots": 179,
+        "fails": 44,
+        "fail_pct": 24.6,
+        "rank_in_city": 1,
+        "running_fails": 44.0
+      },
+      {
+        "city": "Hyderabad",
+        "phlebotomist_id": "PH049",
+        "tenure_months": 2,
+        "slots": 104,
+        "fails": 19,
+        "fail_pct": 18.3,
+        "rank_in_city": 2,
+        "running_fails": 63.0
+      },
+      {
+        "city": "Hyderabad",
+        "phlebotomist_id": "PH060",
+        "tenure_months": 2,
+        "slots": 123,
+        "fails": 21,
+        "fail_pct": 17.1,
+        "rank_in_city": 3,
+        "running_fails": 84.0
+      },
+      {
+        "city": "Hyderabad",
+        "phlebotomist_id": "PH056",
+        "tenure_months": 2,
+        "slots": 170,
+        "fails": 23,
+        "fail_pct": 13.5,
+        "rank_in_city": 4,
+        "running_fails": 107.0
+      },
+      {
+        "city": "Hyderabad",
+        "phlebotomist_id": "PH058",
+        "tenure_months": 4,
+        "slots": 163,
+        "fails": 20,
+        "fail_pct": 12.3,
+        "rank_in_city": 5,
+        "running_fails": 127.0
+      },
+      {
+        "city": "Hyderabad",
+        "phlebotomist_id": "PH055",
+        "tenure_months": 4,
+        "slots": 167,
+        "fails": 19,
+        "fail_pct": 11.4,
+        "rank_in_city": 6,
+        "running_fails": 146.0
+      },
+      {
+        "city": "Hyderabad",
+        "phlebotomist_id": "PH059",
+        "tenure_months": 6,
+        "slots": 139,
+        "fails": 15,
+        "fail_pct": 10.8,
+        "rank_in_city": 7,
+        "running_fails": 161.0
+      },
+      {
+        "city": "Hyderabad",
+        "phlebotomist_id": "PH051",
+        "tenure_months": 6,
+        "slots": 182,
+        "fails": 19,
+        "fail_pct": 10.4,
+        "rank_in_city": 8,
+        "running_fails": 180.0
+      },
+      {
+        "city": "Hyderabad",
+        "phlebotomist_id": "PH053",
+        "tenure_months": 9,
+        "slots": 187,
+        "fails": 16,
+        "fail_pct": 8.6,
+        "rank_in_city": 9,
+        "running_fails": 196.0
+      },
+      {
+        "city": "Hyderabad",
+        "phlebotomist_id": "PH054",
+        "tenure_months": 36,
+        "slots": 164,
+        "fails": 14,
+        "fail_pct": 8.5,
+        "rank_in_city": 10,
+        "running_fails": 210.0
+      },
+      {
+        "city": "Hyderabad",
+        "phlebotomist_id": "PH052",
+        "tenure_months": 36,
+        "slots": 173,
+        "fails": 13,
+        "fail_pct": 7.5,
+        "rank_in_city": 11,
+        "running_fails": 223.0
+      },
+      {
+        "city": "Hyderabad",
+        "phlebotomist_id": "PH050",
+        "tenure_months": 24,
+        "slots": 130,
+        "fails": 6,
+        "fail_pct": 4.6,
+        "rank_in_city": 12,
+        "running_fails": 229.0
+      },
+      {
+        "city": "Mumbai",
+        "phlebotomist_id": "PH047",
+        "tenure_months": 2,
+        "slots": 164,
+        "fails": 49,
+        "fail_pct": 29.9,
+        "rank_in_city": 1,
+        "running_fails": 49.0
+      },
+      {
+        "city": "Mumbai",
+        "phlebotomist_id": "PH044",
+        "tenure_months": 1,
+        "slots": 214,
+        "fails": 46,
+        "fail_pct": 21.5,
+        "rank_in_city": 2,
+        "running_fails": 95.0
+      },
+      {
+        "city": "Mumbai",
+        "phlebotomist_id": "PH037",
+        "tenure_months": 2,
+        "slots": 180,
+        "fails": 35,
+        "fail_pct": 19.4,
+        "rank_in_city": 3,
+        "running_fails": 130.0
+      },
+      {
+        "city": "Mumbai",
+        "phlebotomist_id": "PH039",
+        "tenure_months": 2,
+        "slots": 231,
+        "fails": 37,
+        "fail_pct": 16.0,
+        "rank_in_city": 4,
+        "running_fails": 167.0
+      },
+      {
+        "city": "Mumbai",
+        "phlebotomist_id": "PH048",
+        "tenure_months": 12,
+        "slots": 157,
+        "fails": 22,
+        "fail_pct": 14.0,
+        "rank_in_city": 5,
+        "running_fails": 189.0
+      },
+      {
+        "city": "Mumbai",
+        "phlebotomist_id": "PH038",
+        "tenure_months": 12,
+        "slots": 167,
+        "fails": 23,
+        "fail_pct": 13.8,
+        "rank_in_city": 6,
+        "running_fails": 212.0
+      },
+      {
+        "city": "Mumbai",
+        "phlebotomist_id": "PH046",
+        "tenure_months": 24,
+        "slots": 211,
+        "fails": 29,
+        "fail_pct": 13.7,
+        "rank_in_city": 7,
+        "running_fails": 241.0
+      },
+      {
+        "city": "Mumbai",
+        "phlebotomist_id": "PH042",
+        "tenure_months": 36,
+        "slots": 235,
+        "fails": 31,
+        "fail_pct": 13.2,
+        "rank_in_city": 8,
+        "running_fails": 272.0
+      },
+      {
+        "city": "Mumbai",
+        "phlebotomist_id": "PH040",
+        "tenure_months": 9,
+        "slots": 216,
+        "fails": 28,
+        "fail_pct": 13.0,
+        "rank_in_city": 9,
+        "running_fails": 300.0
+      },
+      {
+        "city": "Mumbai",
+        "phlebotomist_id": "PH043",
+        "tenure_months": 6,
+        "slots": 196,
+        "fails": 24,
+        "fail_pct": 12.2,
+        "rank_in_city": 10,
+        "running_fails": 324.0
+      },
+      {
+        "city": "Mumbai",
+        "phlebotomist_id": "PH045",
+        "tenure_months": 18,
+        "slots": 230,
+        "fails": 22,
+        "fail_pct": 9.6,
+        "rank_in_city": 11,
+        "running_fails": 346.0
+      },
+      {
+        "city": "Mumbai",
+        "phlebotomist_id": "PH041",
+        "tenure_months": 9,
+        "slots": 229,
+        "fails": 17,
+        "fail_pct": 7.4,
+        "rank_in_city": 12,
+        "running_fails": 363.0
+      },
+      {
+        "city": "Pune",
+        "phlebotomist_id": "PH072",
+        "tenure_months": 2,
+        "slots": 128,
+        "fails": 35,
+        "fail_pct": 27.3,
+        "rank_in_city": 1,
+        "running_fails": 35.0
+      },
+      {
+        "city": "Pune",
+        "phlebotomist_id": "PH071",
+        "tenure_months": 6,
+        "slots": 86,
+        "fails": 15,
+        "fail_pct": 17.4,
+        "rank_in_city": 2,
+        "running_fails": 50.0
+      },
+      {
+        "city": "Pune",
+        "phlebotomist_id": "PH067",
+        "tenure_months": 2,
+        "slots": 134,
+        "fails": 23,
+        "fail_pct": 17.2,
+        "rank_in_city": 3,
+        "running_fails": 73.0
+      },
+      {
+        "city": "Pune",
+        "phlebotomist_id": "PH062",
+        "tenure_months": 2,
+        "slots": 98,
+        "fails": 14,
+        "fail_pct": 14.3,
+        "rank_in_city": 4,
+        "running_fails": 87.0
+      },
+      {
+        "city": "Pune",
+        "phlebotomist_id": "PH063",
+        "tenure_months": 12,
+        "slots": 131,
+        "fails": 14,
+        "fail_pct": 10.7,
+        "rank_in_city": 5,
+        "running_fails": 101.0
+      },
+      {
+        "city": "Pune",
+        "phlebotomist_id": "PH064",
+        "tenure_months": 6,
+        "slots": 153,
+        "fails": 13,
+        "fail_pct": 8.5,
+        "rank_in_city": 6,
+        "running_fails": 114.0
+      },
+      {
+        "city": "Pune",
+        "phlebotomist_id": "PH065",
+        "tenure_months": 18,
+        "slots": 140,
+        "fails": 10,
+        "fail_pct": 7.1,
+        "rank_in_city": 7,
+        "running_fails": 124.0
+      },
+      {
+        "city": "Pune",
+        "phlebotomist_id": "PH068",
+        "tenure_months": 9,
+        "slots": 112,
+        "fails": 8,
+        "fail_pct": 7.1,
+        "rank_in_city": 7,
+        "running_fails": 132.0
+      },
+      {
+        "city": "Pune",
+        "phlebotomist_id": "PH069",
+        "tenure_months": 9,
+        "slots": 141,
+        "fails": 10,
+        "fail_pct": 7.1,
+        "rank_in_city": 7,
+        "running_fails": 142.0
+      },
+      {
+        "city": "Pune",
+        "phlebotomist_id": "PH066",
+        "tenure_months": 9,
+        "slots": 136,
+        "fails": 9,
+        "fail_pct": 6.6,
+        "rank_in_city": 10,
+        "running_fails": 151.0
+      },
+      {
+        "city": "Pune",
+        "phlebotomist_id": "PH070",
+        "tenure_months": 4,
+        "slots": 131,
+        "fails": 8,
+        "fail_pct": 6.1,
+        "rank_in_city": 11,
+        "running_fails": 159.0
+      },
+      {
+        "city": "Pune",
+        "phlebotomist_id": "PH061",
+        "tenure_months": 4,
+        "slots": 94,
+        "fails": 4,
+        "fail_pct": 4.3,
+        "rank_in_city": 12,
+        "running_fails": 163.0
+      }
+    ]
+  },
+  "sql_rows": {
+    "fail_rate_by_city": 6,
+    "slot_heatmap": 36,
+    "zone_rank": 36,
+    "route_load": 5,
+    "weekly_trend": 8,
+    "collection_funnel": 6,
+    "report_holds": 3,
+    "phlebotomist_league": 72
+  }
+}

@@ -4,50 +4,158 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Fewer missed lab-test pickups: a sample-collection slot-risk dashboard for Tata 1mg Labs</title>
+  <title>Slot risk for home sample collection</title>
   <style>
-    :root { --page: #f0f2f5; --panel: #fff; --text: #1c1e21; --text-2: #65676b; --line: #e4e6eb; --blue: #0866ff; }
+    :root {
+      --page: #f6f6f4; --panel: #fff; --text: #191919; --text-2: #5c5c5c; --line: #e2e2de; --accent: #1b64be;
+      --h0: #f2f6fb; --h1: #cce3fd; --h2: #9dc8f7; --h3: #6aabf1; --h4: #2370cd; --h5: #0f4a96;
+      --fail: #b42318; --ok: #1e7a34;
+    }
     * { box-sizing: border-box; }
-    body { font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: var(--text); background: var(--page); }
-    header, main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-    header { display: flex; align-items: center; gap: 12px; padding-top: 24px; }
-    h1 { font-size: 22px; margin: 0; flex: 1; }
-    .panel { background: var(--panel); border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.12); padding: 20px; margin: 16px 0; }
-    .btn { border: 0; border-radius: 6px; padding: 8px 12px; font: 600 14px system-ui, sans-serif; background: var(--line); cursor: pointer; }
-    .btn-blue { background: var(--blue); color: #fff; }
-    footer { color: var(--text-2); font-size: 13px; padding-bottom: 32px; }
-    dialog { border: 0; border-radius: 10px; padding: 24px; max-width: 440px; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
+    body { font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; color: var(--text); background: var(--page); }
+    header, main, footer { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    header { display: flex; align-items: center; gap: 12px; padding-top: 20px; }
+    h1 { font-size: 20px; margin: 0; flex: 1; }
+    h2 { font-size: 15px; margin: 0 0 10px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px; margin: 14px 0; }
+    .controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
+    label { display: grid; gap: 4px; font-size: 13px; color: var(--text-2); }
+    select, input[type=range] { font: inherit; color: var(--text); }
+    select { padding: 6px 8px; border: 1px solid #c9c9c4; border-radius: 4px; background: #fff; min-width: 150px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .kpi b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+    .kpi span { font-size: 13px; color: var(--text-2); }
+    .meter { height: 6px; background: var(--line); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+    .meter i { display: block; height: 100%; background: var(--accent); }
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+    th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th { font-weight: 600; color: var(--text-2); font-size: 13px; }
+    .heat td.c { text-align: center; min-width: 64px; border: 2px solid #fff; border-radius: 4px; }
+    .heat td.c small { display: block; font-size: 11px; opacity: .8; }
+    .h0 { background: var(--h0); } .h1 { background: var(--h1); } .h2 { background: var(--h2); }
+    .h3 { background: var(--h3); } .h4 { background: var(--h4); color: #fff; } .h5 { background: var(--h5); color: #fff; }
+    .legend { display: flex; gap: 4px; align-items: center; font-size: 12px; color: var(--text-2); margin-top: 8px; }
+    .legend i { width: 22px; height: 10px; border-radius: 2px; display: inline-block; }
+    .badge { font-size: 12px; padding: 1px 6px; border-radius: 3px; border: 1px solid currentColor; }
+    .badge.fail { color: var(--fail); } .badge.ok { color: var(--ok); }
+    .row-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .row-head h2 { margin: 0; }
+    .btn { border: 1px solid #c9c9c4; border-radius: 4px; padding: 7px 12px; font: 600 14px system-ui, sans-serif; background: #fff; color: var(--text); cursor: pointer; }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+    #copied { font-size: 13px; color: var(--ok); min-width: 120px; }
+    footer { color: var(--text-2); font-size: 13px; padding-bottom: 28px; }
+    dialog { border: 0; border-radius: 8px; padding: 22px; max-width: 440px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
     dialog dt { font-weight: 600; margin-top: 10px; } dialog dd { margin: 2px 0 0; color: var(--text-2); }
-    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 17px; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
   </style>
 </head>
 <body>
   <header>
-    <h1>Fewer missed lab-test pickups: a sample-collection slot-risk dashboard for Tata 1mg Labs</h1>
+    <h1>Slot risk for home sample collection</h1>
     <button class="btn" id="about">About</button>
   </header>
   <main>
-    <section class="panel" id="app">
-      <!-- The prototype: one screen, real inputs that recompute results from the data in this folder. -->
+    <section class="panel controls" aria-label="Filters">
+      <label>City <select id="city"></select></label>
+      <label>Collection day <select id="day"></select></label>
+      <label>Flag riskiest <output id="pctOut">20%</output> of slots
+        <input type="range" id="pct" min="5" max="50" step="5" value="20"></label>
+    </section>
+
+    <section class="panel kpis" aria-live="polite">
+      <div class="kpi"><b id="kSlots">0</b><span>slots booked</span></div>
+      <div class="kpi"><b id="kFlag">0</b><span>slots flagged</span></div>
+      <div class="kpi"><b id="kFails">0</b><span>actually missed or late</span></div>
+      <div class="kpi"><b id="kCaught">0</b><span>failures caught by the flag</span><div class="meter"><i id="mCaught"></i></div></div>
+    </section>
+
+    <section class="panel">
+      <h2>Average miss risk by zone and slot band</h2>
+      <div class="scroll"><table class="heat" id="heat"></table></div>
+      <div class="legend" aria-hidden="true">Lower <i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><i class="h5"></i> Higher</div>
+    </section>
+
+    <section class="panel">
+      <div class="row-head">
+        <h2 id="listTitle">Flagged slots</h2>
+        <span><span id="copied" role="status"></span> <button class="btn btn-accent" id="copy">Copy call list</button></span>
+      </div>
+      <div class="scroll"><table id="list"></table></div>
     </section>
   </main>
-  <footer>Independent prototype built for Tata1mg by Aditya Gupta. Not affiliated with Tata1mg. Synthetic data.</footer>
+  <footer>Independent prototype by Aditya Gupta. Not affiliated with Tata 1mg. Synthetic data; risk scores from a decision tree trained on weeks 1–6 and shown here for the held-out weeks 7–8.</footer>
 
   <dialog id="intro" aria-labelledby="intro-title">
-    <h2 id="intro-title" style="margin:0 0 4px;font-size:18px">Fewer missed lab-test pickups: a sample-collection slot-risk dashboard for Tata 1mg Labs</h2>
+    <h2 id="intro-title" style="margin:0 0 4px;font-size:18px">Slot risk for home sample collection</h2>
     <dl id="intro-body"></dl>
-    <form method="dialog" style="margin-top:16px"><button class="btn btn-blue">Try it</button></form>
+    <form method="dialog" style="margin-top:16px"><button class="btn btn-accent">Try it</button></form>
   </dialog>
+  <script src="data.js"></script>
   <script>
+    // ROWS: [booking_id, date, city, zone, band_idx, phlebotomist, stops, km, tenure_months, risk, failed, reason]
+    const $ = (id) => document.getElementById(id);
+    const ZONES = ["Central", "North", "South", "East", "West", "Outer"];
+    const cities = [...new Set(ROWS.map((r) => r[2]))].sort();
+    const days = [...new Set(ROWS.map((r) => r[1]))].sort();
+    const fmtDay = (d) => new Date(d + "T00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+    $("city").innerHTML = cities.map((c) => `<option>${c}</option>`).join("");
+    $("day").innerHTML = days.map((d) => `<option value="${d}">${fmtDay(d)}</option>`).join("");
+    let flagged = [];
+
+    function render() {
+      const pct = +$("pct").value;
+      $("pctOut").textContent = pct + "%";
+      const rows = ROWS.filter((r) => r[2] === $("city").value && r[1] === $("day").value);
+      const ranked = [...rows].sort((a, b) => b[9] - a[9] || a[0] - b[0]);
+      flagged = ranked.slice(0, Math.max(1, Math.round(rows.length * pct / 100)));
+      const fails = rows.filter((r) => r[10]).length, caught = flagged.filter((r) => r[10]).length;
+      $("kSlots").textContent = rows.length;
+      $("kFlag").textContent = flagged.length;
+      $("kFails").textContent = fails;
+      $("kCaught").textContent = fails ? `${caught} of ${fails}` : "none to catch";
+      $("mCaught").style.width = fails ? (100 * caught / fails) + "%" : "0";
+
+      let h = "<tr><th scope='col'>Zone</th>" + BANDS.map((b) => `<th scope='col'>${b}</th>`).join("") + "</tr>";
+      for (const z of ZONES) {
+        h += `<tr><th scope='row'>${z}</th>`;
+        BANDS.forEach((_, bi) => {
+          const cell = rows.filter((r) => r[3] === z && r[4] === bi);
+          if (!cell.length) { h += "<td class='c'>–</td>"; return; }
+          const avg = cell.reduce((s, r) => s + r[9], 0) / cell.length;
+          const lvl = Math.min(5, Math.floor(avg / 0.06));
+          h += `<td class='c h${lvl}' title='${cell.length} slots, average risk ${Math.round(avg * 100)}%'>${Math.round(avg * 100)}%<small>${cell.length} slots</small></td>`;
+        });
+        h += "</tr>";
+      }
+      $("heat").innerHTML = h;
+
+      $("listTitle").textContent = `Flagged slots (${flagged.length})`;
+      $("list").innerHTML = "<tr><th>Slot</th><th>Zone</th><th>Booking</th><th>Phlebotomist</th><th>Risk</th><th>Why</th><th>What happened</th></tr>" +
+        [...flagged].sort((a, b) => a[4] - b[4] || b[9] - a[9]).map((r) =>
+          `<tr><td>${BANDS[r[4]]}</td><td>${r[3]}</td><td>#${r[0]}</td><td>${r[5]}</td><td>${Math.round(r[9] * 100)}%</td><td>${r[11]}</td>` +
+          `<td>${r[10] ? "<span class='badge fail'>Missed or late</span>" : "<span class='badge ok'>On time</span>"}</td></tr>`).join("");
+    }
+
+    $("copy").onclick = async () => {
+      const text = ["slot,zone,booking,phlebotomist,risk,why", ...flagged.map((r) => `${BANDS[r[4]]},${r[3]},${r[0]},${r[5]},${Math.round(r[9] * 100)}%,"${r[11]}"`)].join("\n");
+      try { await navigator.clipboard.writeText(text); $("copied").textContent = `Copied ${flagged.length} slots`; }
+      catch { $("copied").textContent = "Copy blocked by the browser. Select the table instead."; }
+    };
+    ["city", "day", "pct"].forEach((id) => $(id).addEventListener("input", () => { $("copied").textContent = ""; render(); }));
+    render();
+
     // Intro dialog from project.json (copied next to this page by check.sh); shown once per browser.
-    const intro = document.getElementById("intro");
+    const intro = $("intro");
     fetch("project.json").then((r) => r.json()).then(({ intro: i }) => {
       const rows = [["The problem", i.problem], ["Evidence", i.evidence], ["What this does", i.solution], ["Try first", i.tryFirst]];
-      document.getElementById("intro-body").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd></dd>`).join("");
+      $("intro-body").innerHTML = rows.map(([k]) => `<dt>${k}</dt><dd></dd>`).join("");
       document.querySelectorAll("#intro-body dd").forEach((dd, n) => (dd.textContent = rows[n][1]));
       if (!localStorage.getItem("introSeen")) { intro.showModal(); localStorage.setItem("introSeen", "1"); }
     }).catch(() => {});
-    document.getElementById("about").onclick = () => intro.showModal();
+    $("about").onclick = () => intro.showModal();
   </script>
 </body>
 </html>
