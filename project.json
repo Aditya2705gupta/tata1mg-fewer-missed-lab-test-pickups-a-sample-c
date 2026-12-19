@@ -8,6 +8,6 @@
     "problem": "Home-collection patients, often fasting, wait for a phlebotomist who arrives late or not at all.",
     "evidence": "App Store reviews describe phlebotomists not showing up for booked slots, while diagnostics grew over 40% to ₹600 crore+ ARR.",
     "solution": "Scores each next-day slot for miss risk and shows a zone by slot-band heatmap with the flagged bookings to call.",
-    "tryFirst": "Pick Delhi, move the flag slider from 20% to 40%, and watch how many real failures the list catches."
+    "tryFirst": "Tap \"Move clock\" to see a risky slot fixed the evening before, then flip to the team view and move the flag slider from 20% to 40% to see how many real failures the list catches."
   }
 }

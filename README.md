@@ -137,13 +137,22 @@ heatmap above is the static version.
 
 ## Walkthrough
 
-1. Open the prototype. Pick a city and a collection day (the held-out weeks).
-2. The numbers row shows slots booked, slots flagged, how many really failed, and how many of those
-   the flag caught.
-3. The heatmap shows average risk per zone and slot band. Darker cells are where to look first.
+The page opens with a Today / Fix flowchart and a switch between the customer view (first) and the
+Tata 1mg team view. "Guide me" in the header walks through every step below.
+
+1. **Customer view, with the evening list.** You are the patient of a real booking from the held-out
+   weeks: the riskiest Delhi 06–08 slot that actually failed. Tap "Move clock": at 9 PM the evening
+   list flags the slot with its risk and reason, and the app tells you your phlebotomist changed.
+   Tap "Keep 06:00–08:00 slot", then move the clock to the morning: the sample is collected.
+2. **Customer view, today's app.** Tap "Today's app" and move the clock again: nothing warns you, the
+   slot passes and the only way out is chat.
+3. **Team view.** Flip the switch. Pick a city and a collection day; the numbers row shows slots
+   booked, slots flagged, how many really failed, and how many of those the flag caught. The heatmap
+   shows average risk per zone and slot band.
 4. Move "Flag riskiest" from 20% to 40%: the list grows and the caught count rises.
 5. Each flagged row says why (stops in band, new phlebotomist, distance, late booking, 06–08 rush) and
-   what actually happened. "Copy call list" copies the list as CSV for the city lead.
+   what actually happened. "Copy call list" copies the list as CSV for the city lead. "Check the
+   numbers" links to the SQL lines and the CSV files behind them.
 
 ## Tested with
 

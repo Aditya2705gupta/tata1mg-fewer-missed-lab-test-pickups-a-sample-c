@@ -1,116 +1,446 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Slot risk for home sample collection</title>
+  <title>Fewer missed lab-test pickups: flag tomorrow's riskiest home-collection slots</title>
   <style>
     :root {
-      --page: #f6f6f4; --panel: #fff; --text: #191919; --text-2: #5c5c5c; --line: #e2e2de; --accent: #1b64be;
-      --h0: #f2f6fb; --h1: #cce3fd; --h2: #9dc8f7; --h3: #6aabf1; --h4: #2370cd; --h5: #0f4a96;
-      --fail: #b42318; --ok: #1e7a34;
+      --page: #f4f4f2; --panel: #fff; --text: #1c1c1c; --text-2: #5d5d5d; --line: #e2e2de;
+      --accent: #c9412f; --accent-ink: #fff; --accent-bg: #fdecea; --accent-text: #a8321f;
+      --green: #1e7a34; --green-bg: #e4f3e8; --amber: #8f5600; --amber-bg: #fdf1dc; --red: #b3261e; --red-bg: #fbe9e8;
+      --slate: #2b2f36; --slate-bg: #ebecee; --panel-line: #d6d8dc; --track: #e6e7ea; --track-off: #c3c6cc; --frame: #1b1c1f;
+      --howto-bg: #fff8e6; --howto-line: #f0d28a;
+      --h0: #f2f6fb; --h1: #cce3fd; --h2: #9dc8f7; --h3: #6aabf1; --h4: #2370cd; --h5: #0f4a96; --h-ink: #fff;
+      /* the phone keeps the app's own light look in both themes */
+      --app-bg: #f5f5f5; --app-card: #fff; --app-text: #212121; --app-text-2: #616161; --app-line: #e5e5e5;
+      --app-brand: #c9412f; --app-green: #1e7a34; --app-green-bg: #e4f3e8; --app-red: #b3261e; --app-red-bg: #fbe9e8;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: #121314; --panel: #1c1d20; --text: #e9e9ea; --text-2: #a9abb0; --line: #34363b;
+      --accent: #c9412f; --accent-ink: #fff; --accent-bg: #3a1f1b; --accent-text: #ffa093;
+      --green: #5cc985; --green-bg: #17301f; --amber: #e8bd6a; --amber-bg: #2f2711; --red: #ff8a80; --red-bg: #3a1c1c;
+      --slate: #0a0b0d; --slate-bg: #17181b; --panel-line: #2c2e33; --track: #2a2c31; --track-off: #3b3d43; --frame: #000;
+      --howto-bg: #2f2711; --howto-line: #6b5520;
+      --h0: #19212c; --h1: #1b3150; --h2: #21497a; --h3: #2c63a6; --h4: #5b97de; --h5: #a9cdf6; --h-ink: #0b1220;
     }
     * { box-sizing: border-box; }
-    body { font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; color: var(--text); background: var(--page); }
-    header, main, footer { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
-    header { display: flex; align-items: center; gap: 12px; padding-top: 20px; }
-    h1 { font-size: 20px; margin: 0; flex: 1; }
-    h2 { font-size: 15px; margin: 0 0 10px; }
-    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px; margin: 14px 0; }
-    .controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
-    label { display: grid; gap: 4px; font-size: 13px; color: var(--text-2); }
-    select, input[type=range] { font: inherit; color: var(--text); }
-    select { padding: 6px 8px; border: 1px solid #c9c9c4; border-radius: 4px; background: #fff; min-width: 150px; }
-    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .kpi b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
-    .kpi span { font-size: 13px; color: var(--text-2); }
-    .meter { height: 6px; background: var(--line); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+    body { font: 15px/1.45 Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif; margin: 0; color: var(--text); background: var(--page); }
+    header, main, footer, .story, .switchbar, .live { max-width: 1120px; margin-left: auto; margin-right: auto; padding: 0 20px; }
+    header { display: flex; align-items: center; gap: 14px; padding-top: 22px; }
+    h1 { font-size: 21px; margin: 0; flex: 1; }
+    h2 { font-size: 16px; margin: 0 0 10px; }
+    main { margin-top: 10px; }
+    .btn { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font: 600 14px/1.2 inherit; font-family: inherit; background: var(--panel); color: var(--text); cursor: pointer; }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .btn:disabled { opacity: .55; cursor: default; }
+    :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+    footer { color: var(--text-2); font-size: 13px; padding-top: 20px; padding-bottom: 32px; }
+    .muted { color: var(--text-2); font-size: 13px; }
+
+    /* flowchart */
+    .story { margin-top: 14px; }
+    .story-in { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .flow-row { display: flex; align-items: center; gap: 12px; }
+    .flow-label { flex: none; width: 52px; font-size: 13px; font-weight: 700; color: var(--red); }
+    .flow-label.fix { color: var(--green); }
+    .flow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; }
+    .flow li { position: relative; font-size: 13px; padding: 5px 10px; border-radius: 999px; background: var(--slate-bg); white-space: nowrap; }
+    .flow li + li { margin-left: 22px; }
+    .flow li + li::before { content: ""; position: absolute; left: -16px; top: 50%; width: 10px; border-top: 1.5px solid var(--text-2); }
+    .flow li + li::after { content: ""; position: absolute; left: -9px; top: calc(50% - 3px); border: 3.5px solid transparent; border-left: 4px solid var(--text-2); }
+    .flow .bad { background: var(--red-bg); color: var(--red); }
+    .flow .new { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+    .flow .good { background: var(--green-bg); color: var(--green); font-weight: 600; }
+    .flow-note { margin: 0; font-size: 13px; color: var(--text-2); }
+    @media (max-width: 600px) { .flow-row { flex-direction: column; align-items: flex-start; gap: 4px; } .flow li { white-space: normal; } }
+
+    /* switches */
+    .switchbar { margin-top: 18px; }
+    .viewswitch { display: inline-flex; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; }
+    .viewswitch .side { font-weight: 700; font-size: 15px; color: var(--text-2); cursor: pointer; user-select: none; }
+    .viewswitch .side.on { color: var(--text); }
+    .switch { position: relative; width: 56px; height: 30px; flex: none; border: 0; border-radius: 999px; background: var(--accent); cursor: pointer; padding: 0; }
+    .switch[aria-checked="true"] { background: var(--slate); box-shadow: inset 0 0 0 1px var(--track-off); }
+    .switch .knob { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+    .switch[aria-checked="true"] .knob { transform: translateX(26px); }
+    .theme { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-2); }
+    .theme .switch { width: 44px; height: 24px; background: var(--track-off); }
+    .theme .switch .knob { width: 18px; height: 18px; }
+    .theme .switch[aria-checked="true"] { background: var(--accent); box-shadow: none; }
+    .theme .switch[aria-checked="true"] .knob { transform: translateX(20px); }
+    @media (prefers-reduced-motion: no-preference) { .switch, .switch .knob { transition: all .2s; } }
+    .live { margin-top: 14px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .live b { white-space: nowrap; color: var(--green); }
+    .live-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #1fa34a; }
+    @media (prefers-reduced-motion: no-preference) { .live-dot { animation: live 1.6s ease-out infinite; } }
+    @keyframes live { 0% { box-shadow: 0 0 0 0 rgba(31,163,74,.5); } 100% { box-shadow: 0 0 0 8px rgba(31,163,74,0); } }
+
+    /* the two sides */
+    .side-tag { display: inline-block; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 3px 10px; margin-bottom: 8px; }
+    .cust .side-tag { background: var(--accent-bg); color: var(--accent-text); }
+    .team .side-tag { background: var(--line); color: var(--text); }
+    .cust { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .cust:not([hidden]) { display: grid; grid-template-columns: 1fr 360px; gap: 28px; align-items: start; }
+    .team { background: var(--slate-bg); border-radius: 14px; padding: 16px; }
+    .howto { background: var(--howto-bg); border: 1px solid var(--howto-line); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 12px 0; }
+    .howto b { display: block; margin-bottom: 2px; }
+
+    /* segmented control */
+    .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .seg input { position: absolute; opacity: 0; pointer-events: none; }
+    .seg label { padding: 7px 12px; cursor: pointer; font-size: 14px; border-left: 1px solid var(--line); }
+    .seg label:first-of-type { border-left: 0; }
+    .seg input:checked + label { background: var(--accent); color: var(--accent-ink); }
+    .seg input:focus-visible + label { outline: 2px solid var(--accent-text); outline-offset: -2px; }
+
+    /* the evening and morning, one step at a time */
+    .clock { list-style: none; margin: 14px 0 0; padding: 0; display: grid; }
+    .clock li { display: grid; grid-template-columns: 130px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--text-2); }
+    .clock li b { color: var(--text-2); font-weight: 600; }
+    .clock li.past, .clock li.past b { color: var(--text); }
+    .clock li.now { color: var(--text); background: var(--accent-bg); margin: 0 -8px; padding: 8px; border-radius: 6px; border-top-color: transparent; }
+    .clock li.now b { color: var(--accent-text); }
+    .next-row { display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+    @media (prefers-reduced-motion: no-preference) { .pulse { animation: nudge 1.6s ease-in-out infinite; } }
+    @keyframes nudge { 0%, 100% { box-shadow: 0 0 0 0 rgba(201,65,47,.5); } 50% { box-shadow: 0 0 0 6px rgba(201,65,47,0); } }
+
+    /* phone, Tata 1mg app style */
+    .phone { border: 8px solid var(--frame); border-radius: 30px; overflow: hidden; background: var(--app-bg); color: var(--app-text); }
+    .appbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--app-card); border-bottom: 1px solid var(--app-line); }
+    .appbar img { height: 26px; width: auto; display: block; border-radius: 4px; }
+    .appbar span { font-weight: 600; font-size: 14px; color: var(--app-text-2); }
+    .screen { padding: 14px 12px 16px; display: grid; gap: 12px; min-height: 500px; align-content: start; }
+    .acard { background: var(--app-card); border-radius: 8px; padding: 14px; display: grid; gap: 4px; border: 1px solid var(--app-line); }
+    .acard h3 { margin: 0; font-size: 16px; }
+    .acard p { margin: 0; font-size: 13.5px; color: var(--app-text-2); }
+    .status { border-radius: 8px; padding: 14px; display: grid; gap: 6px; }
+    .status strong { font-size: 16px; }
+    .status p { margin: 0; font-size: 13.5px; }
+    .st-wait { background: var(--app-card); border: 1px solid var(--app-line); }
+    .st-ok { background: var(--app-green-bg); color: var(--app-green); }
+    .st-move { background: var(--app-card); border: 2px solid var(--app-brand); }
+    .st-move strong { color: var(--app-brand); }
+    .st-bad { background: var(--app-red-bg); color: var(--app-red); }
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; }
+    .steps li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-size: 13.5px; padding: 6px 0; color: var(--app-text-2); }
+    .steps .dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--app-line); margin-top: 1px; }
+    .steps .done { color: var(--app-text); }
+    .steps .done .dot { background: var(--app-green); border-color: var(--app-green); }
+    .steps .warn { color: var(--app-red); font-weight: 600; }
+    .steps .warn .dot { border-color: var(--app-red); background: var(--app-red-bg); }
+    .abtn { border: 0; border-radius: 6px; padding: 12px; font: 600 15px inherit; font-family: inherit; background: var(--app-brand); color: #fff; cursor: pointer; width: 100%; }
+    .alink { background: none; border: 0; padding: 4px 0; color: var(--app-brand); font: 600 14px inherit; font-family: inherit; cursor: pointer; justify-self: center; }
+    .phone :focus-visible { outline: 2px solid var(--app-brand); outline-offset: 2px; }
+
+    /* team view */
+    .team .panel { background: var(--panel); border: 1px solid var(--panel-line); border-radius: 10px; overflow: hidden; }
+    .team .panel + .panel { margin-top: 16px; }
+    .panel-bar { background: var(--slate); color: #fff; padding: 10px 18px; font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; gap: 10px; }
+    .panel-bar span { font-weight: 400; opacity: .75; }
+    .panel-body { padding: 18px; }
+    .src-note { margin: 0 0 14px; padding: 8px 10px; background: var(--amber-bg); color: var(--amber); border-radius: 6px; font-size: 13px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: end; margin-bottom: 16px; }
+    .controls label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
+    select { font: inherit; font-weight: 400; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--text); min-width: 150px; }
+    input[type=range] { width: 220px; max-width: 100%; accent-color: var(--accent); }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+    .stat { padding: 12px 10px 12px 0; min-width: 0; }
+    .stat + .stat { padding-left: 10px; border-left: 1px solid var(--line); }
+    .stat b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+    .stat span { font-size: 12.5px; color: var(--text-2); }
+    .stat.hl b { color: var(--accent-text); }
+    .meter { height: 6px; background: var(--track); border-radius: 3px; margin-top: 6px; overflow: hidden; }
     .meter i { display: block; height: 100%; background: var(--accent); }
     .scroll { overflow-x: auto; }
     table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
     th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
     th { font-weight: 600; color: var(--text-2); font-size: 13px; }
-    .heat td.c { text-align: center; min-width: 64px; border: 2px solid #fff; border-radius: 4px; }
+    .heat td.c { text-align: center; min-width: 64px; border: 2px solid var(--panel); border-radius: 4px; }
     .heat td.c small { display: block; font-size: 11px; opacity: .8; }
     .h0 { background: var(--h0); } .h1 { background: var(--h1); } .h2 { background: var(--h2); }
-    .h3 { background: var(--h3); } .h4 { background: var(--h4); color: #fff; } .h5 { background: var(--h5); color: #fff; }
+    .h3 { background: var(--h3); } .h4 { background: var(--h4); color: var(--h-ink); } .h5 { background: var(--h5); color: var(--h-ink); }
     .legend { display: flex; gap: 4px; align-items: center; font-size: 12px; color: var(--text-2); margin-top: 8px; }
     .legend i { width: 22px; height: 10px; border-radius: 2px; display: inline-block; }
     .badge { font-size: 12px; padding: 1px 6px; border-radius: 3px; border: 1px solid currentColor; }
-    .badge.fail { color: var(--fail); } .badge.ok { color: var(--ok); }
+    .badge.fail { color: var(--red); } .badge.ok { color: var(--green); }
     .row-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
     .row-head h2 { margin: 0; }
-    .btn { border: 1px solid #c9c9c4; border-radius: 4px; padding: 7px 12px; font: 600 14px system-ui, sans-serif; background: #fff; color: var(--text); cursor: pointer; }
-    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
-    #copied { font-size: 13px; color: var(--ok); min-width: 120px; }
-    footer { color: var(--text-2); font-size: 13px; padding-bottom: 28px; }
-    dialog { border: 0; border-radius: 8px; padding: 22px; width: min(440px, calc(100vw - 32px)); max-width: none; box-sizing: border-box; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+    #copied { font-size: 13px; color: var(--green); }
+    .verify p { margin: 0 0 8px; font-size: 14px; color: var(--text-2); }
+    .verify ul { margin: 0; padding-left: 18px; font-size: 14px; }
+    .verify li { margin-bottom: 4px; }
+    .verify a { color: var(--accent-text); font-weight: 600; }
+    dialog { background: var(--panel); color: var(--text); border: 0; border-radius: 10px; padding: 24px; width: min(440px, calc(100vw - 32px)); max-width: none; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
     dialog dt { font-weight: 600; margin-top: 10px; } dialog dd { margin: 2px 0 0; color: var(--text-2); }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 17px; } }
+
+    @media (max-width: 860px) {
+      .cust:not([hidden]) { grid-template-columns: 1fr; }
+      .phone { max-width: 360px; width: 100%; justify-self: center; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 0; }
+      .stat, .stat + .stat { padding: 10px 8px; border-left: 0; border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 600px) { header { flex-wrap: wrap; } header h1 { flex-basis: 100%; } .theme { margin-right: auto; } }
+    @media (max-width: 480px) {
+      .clock li { grid-template-columns: 96px 1fr; }
+      .viewswitch { gap: 8px; padding: 8px 12px; }
+      .viewswitch .side { font-size: 14px; }
+    }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
   </style>
+  <script>
+    // Live site only (*.vercel.app): usage goes to PostHog. Locally and in ./check.sh nothing is tracked.
+    const live = location.hostname.endsWith(".vercel.app");
+    window.track = () => {};
+    if (live && "phc_tyJh4sL4Merm9C9ewi76XCGo4HarQcCXthbJfKyQY4tc".startsWith("phc_")) {
+      const s = document.createElement("script");
+      s.src = "https://us.i.posthog.com/static/array.js";
+      s.async = true;
+      s.onload = () => {
+        window.posthog.init("phc_tyJh4sL4Merm9C9ewi76XCGo4HarQcCXthbJfKyQY4tc", { api_host: "https://us.i.posthog.com", person_profiles: "identified_only", autocapture: false });
+        window.track = (event, props = {}) => window.posthog.capture(event, { project: document.title, ...props });
+        window.track("screen_viewed");
+      };
+      document.head.append(s);
+    }
+    // Theme before first paint, so the page does not flash: dark unless the visitor chose light.
+    document.documentElement.dataset.theme = localStorage.getItem("theme") === "light" ? "light" : "dark";
+  </script>
 </head>
 <body>
   <header>
-    <h1>Slot risk for home sample collection</h1>
+    <h1>Flag tomorrow's riskiest home-collection slots</h1>
+    <span class="theme">Dark theme <button class="switch" id="themetoggle" role="switch" aria-checked="true" aria-label="Dark theme"><span class="knob"></span></button></span>
+    <button class="btn btn-accent" id="g-start">Guide me</button>
     <button class="btn" id="about">About</button>
   </header>
-  <main>
-    <section class="panel controls" aria-label="Filters">
-      <label>City <select id="city"></select></label>
-      <label>Collection day <select id="day"></select></label>
-      <label>Flag riskiest <output id="pctOut">20%</output> of slots
-        <input type="range" id="pct" min="5" max="50" step="5" value="20"></label>
-    </section>
 
-    <section class="panel kpis" aria-live="polite">
-      <div class="kpi"><b id="kSlots">0</b><span>slots booked</span></div>
-      <div class="kpi"><b id="kFlag">0</b><span>slots flagged</span></div>
-      <div class="kpi"><b id="kFails">0</b><span>actually missed or late</span></div>
-      <div class="kpi"><b id="kCaught">0</b><span>failures caught by the flag</span><div class="meter"><i id="mCaught"></i></div></div>
-    </section>
-
-    <section class="panel">
-      <h2>Average miss risk by zone and slot band</h2>
-      <div class="scroll"><table class="heat" id="heat"></table></div>
-      <div class="legend" aria-hidden="true">Lower <i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><i class="h5"></i> Higher</div>
-    </section>
-
-    <section class="panel">
-      <div class="row-head">
-        <h2 id="listTitle">Flagged slots</h2>
-        <span><span id="copied" role="status"></span> <button class="btn btn-accent" id="copy">Copy call list</button></span>
+  <section class="story" aria-label="The problem and the fix">
+    <div class="story-in">
+      <div class="flow-row">
+        <span class="flow-label">Today</span>
+        <ol class="flow">
+          <li>06:00–08:00 slot booked</li><li>Patient fasts overnight</li><li class="bad">Nobody comes by 08:00</li><li class="bad">Chases support on chat</li><li class="bad">Fasts again tomorrow</li>
+        </ol>
       </div>
-      <div class="scroll"><table id="list"></table></div>
+      <div class="flow-row">
+        <span class="flow-label fix">Fix</span>
+        <ol class="flow">
+          <li>06:00–08:00 slot booked</li><li class="new">9 PM: evening list flags the slot</li><li>City lead moves it to a lighter route</li><li class="good">Sample collected on time</li>
+        </ol>
+      </div>
+      <p class="flow-note">Based on App Store reviews of paid home collections where nobody came. In the sample data, slots with 3 or more stops in the same band fail at 24.3%, against 12.8% for 1–2.</p>
+    </div>
+  </section>
+
+  <div class="switchbar">
+    <div class="viewswitch">
+      <span class="side side-c on" data-view="cust">Customer view</span>
+      <button class="switch" id="viewtoggle" role="switch" aria-checked="false" aria-label="Show the Tata 1mg team view"><span class="knob"></span></button>
+      <span class="side side-t" data-view="team">Tata 1mg team view</span>
+    </div>
+  </div>
+  <p class="live"><span class="live-dot" aria-hidden="true"></span><b>Live prototype</b> <span id="live-hint">Move the clock forward and watch the booking card.</span></p>
+
+  <main>
+    <section class="cust" id="cust" aria-labelledby="cust-title">
+      <div>
+        <span class="side-tag">Customer view</span>
+        <h2 id="cust-title">Your home sample collection</h2>
+        <div class="seg" role="radiogroup" aria-label="Version of the app">
+          <input type="radio" name="mode" id="m-today" value="today"><label for="m-today">Today's app</label>
+          <input type="radio" name="mode" id="m-new" value="new" checked><label for="m-new">With the evening list</label>
+        </div>
+        <div class="howto" id="howto" aria-live="polite"></div>
+        <ol class="clock" id="clock"></ol>
+        <div class="next-row">
+          <button class="btn btn-accent pulse" id="next">Move clock forward</button>
+          <button class="btn" id="restart">Start over</button>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="appbar"><img src="logo.png" alt="Tata 1mg" width="114" height="26"><span>My lab bookings</span></div>
+        <div class="screen" id="screen" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="team" id="team" aria-labelledby="flag-title" hidden>
+      <span class="side-tag">Tata 1mg team view</span>
+      <div class="panel">
+        <div class="panel-bar">Evening flag list <span>internal</span></div>
+        <div class="panel-body">
+          <h2 id="flag-title">Which of tomorrow's slots to fix first</h2>
+          <p class="src-note" id="src-note">Synthetic, not Tata 1mg data.</p>
+          <div class="controls">
+            <label>City <select id="city"></select></label>
+            <label>Collection day <select id="day"></select></label>
+            <label><span>Flag riskiest <output id="pctOut">20%</output> of slots</span>
+              <input type="range" id="pct" min="5" max="50" step="5" value="20"></label>
+          </div>
+          <div class="stats" aria-live="polite">
+            <div class="stat"><b id="kSlots">0</b><span>slots booked</span></div>
+            <div class="stat"><b id="kFlag">0</b><span>slots flagged</span></div>
+            <div class="stat"><b id="kFails">0</b><span>actually missed or late</span></div>
+            <div class="stat hl"><b id="kCaught">0</b><span>failures caught by the flag</span><div class="meter"><i id="mCaught"></i></div></div>
+          </div>
+          <h2>Average miss risk by zone and slot band</h2>
+          <div class="scroll"><table class="heat" id="heat"></table></div>
+          <div class="legend" aria-hidden="true">Lower <i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><i class="h5"></i> Higher</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-bar">Check the numbers <span>source</span></div>
+        <div class="panel-body verify">
+          <p>Sample bookings in CSV, counted by these Postgres queries.</p>
+          <ul>
+            <li><a href="https://github.com/Aditya2705gupta/tata1mg-fewer-missed-lab-test-pickups-a-sample-c/blob/main/sql/queries.sql#L5-L14" target="_blank" rel="noopener">Fail rate by city SQL</a></li>
+            <li><a href="https://github.com/Aditya2705gupta/tata1mg-fewer-missed-lab-test-pickups-a-sample-c/blob/main/sql/queries.sql#L16-L22" target="_blank" rel="noopener">Slot-band heatmap SQL</a></li>
+            <li><a href="https://github.com/Aditya2705gupta/tata1mg-fewer-missed-lab-test-pickups-a-sample-c/blob/main/sql/queries.sql#L37-L44" target="_blank" rel="noopener">Route load SQL</a></li>
+            <li><a href="https://github.com/Aditya2705gupta/tata1mg-fewer-missed-lab-test-pickups-a-sample-c/blob/main/sql/queries.sql#L81-L96" target="_blank" rel="noopener">Phlebotomist tenure SQL</a></li>
+            <li><a href="https://github.com/Aditya2705gupta/tata1mg-fewer-missed-lab-test-pickups-a-sample-c/blob/main/data/bookings.csv" target="_blank" rel="noopener">data/bookings.csv</a>, <a href="https://github.com/Aditya2705gupta/tata1mg-fewer-missed-lab-test-pickups-a-sample-c/blob/main/data/phlebotomists.csv" target="_blank" rel="noopener">data/phlebotomists.csv</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-bar">Call list for the city lead <span>internal</span></div>
+        <div class="panel-body">
+          <div class="row-head">
+            <h2 id="listTitle">Flagged slots</h2>
+            <span><span id="copied" role="status"></span> <button class="btn btn-accent" id="copy">Copy call list</button></span>
+          </div>
+          <div class="scroll"><table id="list"></table></div>
+        </div>
+      </div>
     </section>
   </main>
-  <footer>Independent prototype by Aditya Gupta. Not affiliated with Tata 1mg. Synthetic data; risk scores from a decision tree trained on weeks 1–6 and shown here for the held-out weeks 7–8.</footer>
+  <footer>Independent prototype by Aditya Gupta. Not affiliated with Tata 1mg. The logo and colours belong to Tata 1mg and are used only to illustrate the idea; the screens are mock-ups. Synthetic data.</footer>
 
   <dialog id="intro" aria-labelledby="intro-title">
-    <h2 id="intro-title" style="margin:0 0 4px;font-size:18px">Slot risk for home sample collection</h2>
+    <h2 id="intro-title" style="margin:0 0 4px;font-size:18px">Flag tomorrow's riskiest home-collection slots</h2>
     <dl id="intro-body"></dl>
     <form method="dialog" style="margin-top:16px"><button class="btn btn-accent">Try it</button></form>
   </dialog>
   <script src="data.js"></script>
   <script>
-    // ROWS: [booking_id, date, city, zone, band_idx, phlebotomist, stops, km, tenure_months, risk, failed, reason]
+    // Intro dialog from project.json (copied next to this page by check.sh); shown once per browser.
+    const intro = document.getElementById("intro");
+    fetch("project.json").then((r) => r.json()).then(({ intro: i }) => {
+      const rows = [["The problem", i.problem], ["Evidence", i.evidence], ["What this does", i.solution], ["Try first", i.tryFirst]];
+      document.getElementById("intro-body").innerHTML = rows.map(() => "<dt></dt><dd></dd>").join("");
+      document.querySelectorAll("#intro-body dt").forEach((dt, n) => (dt.textContent = rows[n][0]));
+      document.querySelectorAll("#intro-body dd").forEach((dd, n) => (dd.textContent = rows[n][1]));
+      if (!navigator.webdriver && !localStorage.getItem("introSeen")) { intro.showModal(); localStorage.setItem("introSeen", "1"); }
+    }).catch(() => {});
+    document.getElementById("about").onclick = () => intro.showModal();
     const $ = (id) => document.getElementById(id);
+
+    // ROWS: [booking_id, date, city, zone, band_idx, phlebotomist, stops, km, tenure_months, risk, failed, reason]
+    const fmtDay = (d) => new Date(d + "T00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+    const pct = (v) => Math.round(v * 100) + "%";
+
+    // ---- Customer view: one real booking from the held-out weeks, the riskiest Delhi 06-08 slot that failed. ----
+    const B = ROWS.filter((r) => r[2] === "Delhi" && r[4] === 0 && r[10]).sort((a, b) => b[9] - a[9])[0];
+    const slotDay = fmtDay(B[1]);
+    const wk = (d) => d.toLocaleDateString("en-IN", { weekday: "short" });
+    const day0 = new Date(B[1] + "T00:00"), eve = wk(new Date(day0 - 864e5)), day = wk(day0);
+    const TIMES = [`${eve}, 7 PM`, `${eve}, 9 PM`, `${day}, 6 AM`, `${day}, 8 AM`];
+    const EVENTS = {
+      today: ["You book a fasting blood test for 06:00–08:00 and pay in the app", "Nothing happens", "You wait at home without breakfast", "Slot has passed. Nobody has come"],
+      new: ["You book a fasting blood test for 06:00–08:00 and pay in the app",
+        `Evening list flags your slot: ${pct(B[9])} risk (${B[11]}). The city lead moves it to a lighter route`,
+        "Phlebotomist on the way", "Sample collected"],
+    };
+    let mode = "new", t = 0, accepted = false;
+
+    function step(state, text) { return `<li class="${state}"><span class="dot"></span><span>${text}</span></li>`; }
+    function booking() {
+      return `<div class="acard"><h3>Fasting blood test</h3><p>Home sample collection, Delhi</p><p>${slotDay}, 06:00–08:00 slot</p><p>Booking #${B[0]}, paid</p></div>`;
+    }
+    function phoneToday() {
+      const late = t === 3;
+      return booking() + (late
+        ? `<div class="status st-bad"><strong>Your slot has passed</strong><p>The phlebotomist has not arrived. Chat with us for help.</p></div>
+           <button class="abtn" id="chatbtn">Chat with support</button>`
+        : `<div class="status st-wait"><strong>Booking confirmed</strong><p>A phlebotomist will reach you in your slot.</p></div>`)
+        + `<div class="acard"><ol class="steps">${step("done", "Booked")}${step("done", "Phlebotomist assigned")}${step(late ? "warn" : "", late ? "Sample collected: not yet" : "Sample collected")}${step("", "Report ready")}</ol></div>`;
+    }
+    function phoneNew() {
+      let s;
+      if (t === 0) s = `<div class="status st-wait"><strong>Booking confirmed</strong><p>A phlebotomist will reach you in your slot.</p></div>`;
+      else if (t === 1 && !accepted) s = `<div class="status st-move"><strong>We changed your phlebotomist</strong><p>Your first one had too many stops that morning. Same 06:00–08:00 slot, nothing else changes.</p>
+            <button class="abtn pulse" id="accept">Keep 06:00–08:00 slot</button><button class="alink" id="reslot">Pick another slot</button></div>`;
+      else if (t === 1) s = `<div class="status st-ok"><strong>Slot confirmed for 06:00–08:00</strong><p>We will tell you if anything changes.</p></div>`;
+      else if (t === 2) s = `<div class="status st-ok"><strong>Phlebotomist on the way</strong><p>Arriving in your 06:00–08:00 slot.</p></div>`;
+      else s = `<div class="status st-ok"><strong>Sample collected</strong><p>Your report will appear here in the app.</p></div>`;
+      const c = (n) => (t >= n ? "done" : "");
+      return booking() + s + `<div class="acard"><ol class="steps">${step("done", "Booked")}${step("done", t >= 1 ? "Phlebotomist changed to a lighter route" : "Phlebotomist assigned")}${step(c(3), "Sample collected")}${step("", "Report ready")}</ol></div>`;
+    }
+    function renderPhone() {
+      $("screen").innerHTML = mode === "today" ? phoneToday() : phoneNew();
+      $("clock").innerHTML = TIMES.map((time, i) => `<li class="${i < t ? "past" : i === t ? "now" : ""}"><b>${time}</b><span>${i <= t ? EVENTS[mode][i] : ""}</span></li>`).join("");
+      const waitAccept = mode === "new" && t === 1 && !accepted;
+      const end = t === TIMES.length - 1;
+      $("next").disabled = waitAccept || end;
+      $("next").classList.toggle("pulse", !waitAccept && !end);
+      $("next").textContent = end ? "End of the morning" : `Move clock to ${TIMES[t + 1]}`;
+      const tip = waitAccept ? "The slot was fixed the evening before. Tap \"Keep 06:00–08:00 slot\" in the phone."
+        : end && mode === "today" ? "This is the review: nobody came and the only way out is chat. Switch to \"With the evening list\" above to compare."
+        : end ? "The sample is collected in the slot. Try \"Today's app\" above, or open the Tata 1mg team view."
+        : mode === "today" ? "You are the patient in today's app. Tap \"Move clock\" and watch what the booking card tells you."
+        : "You are the patient. Tap \"Move clock\" to step through the evening and the morning.";
+      $("howto").innerHTML = "<b>How to try it</b>";
+      $("howto").append(tip);
+      if ($("accept")) $("accept").onclick = () => { accepted = true; track("feature_used", { feature: "keep_slot" }); renderPhone(); };
+      if ($("reslot")) $("reslot").onclick = () => { $("reslot").textContent = "Slot picker opens here (not part of this mock)"; };
+      if ($("chatbtn")) $("chatbtn").onclick = () => { $("chatbtn").textContent = "Chat opens a support bot (today's app)"; };
+    }
+    $("next").onclick = () => { t++; track("step_done", { step: `clock_${t}`, mode }); renderPhone(); };
+    $("restart").onclick = () => { t = 0; accepted = false; renderPhone(); };
+    document.querySelectorAll("input[name=mode]").forEach((r) => (r.onchange = () => { mode = r.value; t = 0; accepted = false; track("step_done", { step: `mode_${mode}` }); renderPhone(); }));
+    renderPhone();
+
+    // ---- One switch between the customer view (default) and the Tata 1mg team view. ----
+    function showView(which) {
+      const team = which === "team";
+      $("cust").hidden = team; $("team").hidden = !team;
+      $("viewtoggle").setAttribute("aria-checked", team);
+      document.querySelector(".side-c").classList.toggle("on", !team);
+      document.querySelector(".side-t").classList.toggle("on", team);
+      $("live-hint").textContent = team ? "Change the city, the day or the flag share: every number recomputes from the sample bookings." : "Move the clock forward and watch the booking card.";
+      track("feature_used", { feature: "switch_view", view: which });
+    }
+    $("viewtoggle").onclick = () => showView($("team").hidden ? "team" : "cust");
+    document.querySelectorAll(".viewswitch .side").forEach((e) => (e.onclick = () => showView(e.dataset.view)));
+    if (location.hash === "#team") showView("team");   // direct link to the team view
+
+    // ---- Dark theme by default, remembered per browser. ----
+    function setTheme(dark) {
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      $("themetoggle").setAttribute("aria-checked", dark);
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    }
+    $("themetoggle").onclick = () => setTheme(document.documentElement.dataset.theme !== "dark");
+    setTheme(document.documentElement.dataset.theme === "dark");
+
+    // ---- Team view: tree risk scores for the held-out weeks, ranked per city and day. ----
     const ZONES = ["Central", "North", "South", "East", "West", "Outer"];
     const cities = [...new Set(ROWS.map((r) => r[2]))].sort();
     const days = [...new Set(ROWS.map((r) => r[1]))].sort();
-    const fmtDay = (d) => new Date(d + "T00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
     $("city").innerHTML = cities.map((c) => `<option>${c}</option>`).join("");
     $("day").innerHTML = days.map((d) => `<option value="${d}">${fmtDay(d)}</option>`).join("");
+    $("src-note").textContent = `Synthetic, not Tata 1mg data: ${ROWS.length.toLocaleString("en-IN")} sample bookings from the held-out weeks 7–8 in ${cities.length} cities, scored by a decision tree trained on weeks 1–6. The fail rates and their causes are my assumptions, built into the generator.`;
     let flagged = [];
 
-    function render() {
-      const pct = +$("pct").value;
-      $("pctOut").textContent = pct + "%";
+    function renderTeam() {
+      const share = +$("pct").value;
+      $("pctOut").textContent = share + "%";
       const rows = ROWS.filter((r) => r[2] === $("city").value && r[1] === $("day").value);
       const ranked = [...rows].sort((a, b) => b[9] - a[9] || a[0] - b[0]);
-      flagged = ranked.slice(0, Math.max(1, Math.round(rows.length * pct / 100)));
+      flagged = ranked.slice(0, Math.max(1, Math.round(rows.length * share / 100)));
       const fails = rows.filter((r) => r[10]).length, caught = flagged.filter((r) => r[10]).length;
       $("kSlots").textContent = rows.length;
       $("kFlag").textContent = flagged.length;
@@ -126,7 +456,8 @@
           if (!cell.length) { h += "<td class='c'>–</td>"; return; }
           const avg = cell.reduce((s, r) => s + r[9], 0) / cell.length;
           const lvl = Math.min(5, Math.floor(avg / 0.06));
-          h += `<td class='c h${lvl}' title='${cell.length} slot${cell.length === 1 ? "" : "s"}, average risk ${Math.round(avg * 100)}%'>${Math.round(avg * 100)}%<small>${cell.length} slot${cell.length === 1 ? "" : "s"}</small></td>`;
+          const n = `${cell.length} slot${cell.length === 1 ? "" : "s"}`;
+          h += `<td class='c h${lvl}' title='${n}, average risk ${pct(avg)}'>${pct(avg)}<small>${n}</small></td>`;
         });
         h += "</tr>";
       }
@@ -135,27 +466,35 @@
       $("listTitle").textContent = `Flagged slots (${flagged.length})`;
       $("list").innerHTML = "<tr><th>Slot</th><th>Zone</th><th>Booking</th><th>Phlebotomist</th><th>Risk</th><th>Why</th><th>What happened</th></tr>" +
         [...flagged].sort((a, b) => a[4] - b[4] || b[9] - a[9]).map((r) =>
-          `<tr><td>${BANDS[r[4]]}</td><td>${r[3]}</td><td>#${r[0]}</td><td>${r[5]}</td><td>${Math.round(r[9] * 100)}%</td><td>${r[11]}</td>` +
+          `<tr><td>${BANDS[r[4]]}</td><td>${r[3]}</td><td>#${r[0]}</td><td>${r[5]}</td><td>${pct(r[9])}</td><td>${r[11]}</td>` +
           `<td>${r[10] ? "<span class='badge fail'>Missed or late</span>" : "<span class='badge ok'>On time</span>"}</td></tr>`).join("");
     }
-
     $("copy").onclick = async () => {
-      const text = ["slot,zone,booking,phlebotomist,risk,why", ...flagged.map((r) => `${BANDS[r[4]]},${r[3]},${r[0]},${r[5]},${Math.round(r[9] * 100)}%,"${r[11]}"`)].join("\n");
-      try { await navigator.clipboard.writeText(text); $("copied").textContent = `Copied ${flagged.length} slot${flagged.length === 1 ? "" : "s"}`; }
+      const text = ["slot,zone,booking,phlebotomist,risk,why", ...flagged.map((r) => `${BANDS[r[4]]},${r[3]},${r[0]},${r[5]},${pct(r[9])},"${r[11]}"`)].join("\n");
+      try { await navigator.clipboard.writeText(text); $("copied").textContent = `Copied ${flagged.length} slot${flagged.length === 1 ? "" : "s"}`; track("feature_used", { feature: "copy_call_list" }); }
       catch { $("copied").textContent = "Copy blocked by the browser. Select the table instead."; }
     };
-    ["city", "day", "pct"].forEach((id) => $(id).addEventListener("input", () => { $("copied").textContent = ""; render(); }));
-    render();
-
-    // Intro dialog from project.json (copied next to this page by check.sh); shown once per browser.
-    const intro = $("intro");
-    fetch("project.json").then((r) => r.json()).then(({ intro: i }) => {
-      const rows = [["The problem", i.problem], ["Evidence", i.evidence], ["What this does", i.solution], ["Try first", i.tryFirst]];
-      $("intro-body").innerHTML = rows.map(([k]) => `<dt>${k}</dt><dd></dd>`).join("");
-      document.querySelectorAll("#intro-body dd").forEach((dd, n) => (dd.textContent = rows[n][1]));
-      if (!localStorage.getItem("introSeen")) { intro.showModal(); localStorage.setItem("introSeen", "1"); }
-    }).catch(() => {});
-    $("about").onclick = () => intro.showModal();
+    ["city", "day", "pct"].forEach((id) => $(id).addEventListener("input", () => { $("copied").textContent = ""; renderTeam(); track("step_done", { step: `team_${id}` }); }));
+    renderTeam();
+  </script>
+  <script src="guide.js"></script>
+  <script>
+    // ---- Guide: one step at a time, it rings the next thing to tap and moves on when the visitor does it. ----
+    Guide.init({
+      reset: () => { showView("cust"); $("m-new").checked = true; mode = "new"; t = 0; accepted = false; renderPhone();
+        $("pct").value = 20; renderTeam(); },
+      steps: [
+        { el: "#next", text: "Tap the red \"Move clock\" button", why: "You booked a fasting blood test for 06:00–08:00. It's 9 PM the evening before.", done: () => mode === "new" && t >= 1 },
+        { el: "#accept", text: "Tap \"Keep 06:00–08:00 slot\" in the phone", why: "The evening list flagged this slot, so the city lead moved it to a phlebotomist with fewer stops.", done: () => accepted },
+        { el: "#next", text: "Tap \"Move clock\" to the morning", why: "The phlebotomist sets out for your slot.", done: () => mode === "new" && t >= 2 },
+        { el: "#next", text: "Tap \"Move clock\" to the end of the slot", why: "See whether the sample is collected in time.", done: () => mode === "new" && t >= 3 },
+        { el: "label[for=m-today]", text: "Now tap \"Today's app\" to compare", why: "The same booking as the app works today, with no evening list.", done: () => mode === "today" },
+        { el: "#next", text: "Tap \"Move clock\" until the slot passes", why: "This booking really failed in the sample data. Nothing warns the patient.", done: () => mode === "today" && t >= 3, count: () => `${t} of 3 taps` },
+        { el: "#viewtoggle", text: "Flip this switch to the Tata 1mg team view", why: "The list the city lead works through each evening.", done: () => !$("team").hidden },
+        { el: "#pct", text: "Drag \"Flag riskiest\" to another share", why: "A longer list catches more of the day's real failures, but costs more calls.", done: () => +$("pct").value !== 20 },
+        { el: ".verify", text: "Every number links to its SQL and CSV here", why: "That's the whole prototype. Tap \"Guide me\" any time to go again.", finish: true },
+      ],
+    });
   </script>
 </body>
 </html>
